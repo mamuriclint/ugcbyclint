@@ -87,16 +87,15 @@ function Index() {
             <p className="rise mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground [animation-delay:100ms]">
               UGC Creator · {profile.location}
             </p>
-            <div className="rise mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground [animation-delay:150ms]">
+            <div className="rise mb-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground [animation-delay:150ms]">
               {profile.countries.filter((c) => c.current).map((c) => (
-                <span key={c.code} className="inline-flex items-center gap-1.5">
+                <span key={c.code} title={c.name} className="inline-flex items-center gap-1">
                   <span aria-label="Currently in">📍</span>
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} className="h-3.5 w-5 rounded-[2px] object-cover" />
-                  <span className="text-foreground">{c.name}</span>
+                  <img src={`https://flagcdn.com/w40/${c.code}.png`} alt={c.name} width={20} height={14} className="h-3.5 w-5 rounded-[2px] object-cover" />
                 </span>
               ))}
               <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center">
                 <ul aria-label="Countries visited" className="flex items-center gap-1.5">
                   {profile.countries.filter((c) => !c.current).map((c) => (
                     <li key={c.code} title={c.name}>
