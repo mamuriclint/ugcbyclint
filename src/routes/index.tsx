@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
+import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer";
 import { brands, profile, socials, videos } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -89,9 +90,11 @@ function Index() {
       <section id="videos" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Sample videos</Label>
-          <div className="mx-auto grid max-w-xs gap-4 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+          <div className="mx-auto grid max-w-xs gap-x-5 gap-y-8 sm:max-w-none sm:grid-cols-2">
             {videos.map((v) => (
-              <TikTokEmbed key={v.id} video={v} />
+              v.source === "upload"
+                ? <UploadedVideoPlayer key={v.id} video={v} />
+                : <TikTokEmbed key={v.id} video={v} />
             ))}
           </div>
           <p className="mt-6 text-xs text-muted-foreground">

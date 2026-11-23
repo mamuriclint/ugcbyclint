@@ -33,8 +33,14 @@ export const brands: { name: string; type: string; logo?: string }[] = [
   { name: "Yope", type: "Social Media", logo: yopeLogo.url },
 ];
 
-// Featured TikTok videos. To change the lineup, swap entries here —
-// `id` is the TikTok video ID from the video's URL. Order = display order.
+import tigerBalmVideo from "@/assets/videos/tiger_balm.mp4.asset.json";
+import tigerBalmPoster from "@/assets/videos/tiger_balm.jpg.asset.json";
+import astraVideoOne from "@/assets/videos/astra_ai_video_1.mp4.asset.json";
+import astraPosterOne from "@/assets/videos/astra_ai_video_1.jpg.asset.json";
+import astraVideoTwo from "@/assets/videos/astra_ai_video_2.mp4.asset.json";
+import astraPosterTwo from "@/assets/videos/astra_ai_video_2.jpg.asset.json";
+
+// Order here is the display order for both uploads and TikTok picks.
 export type FeaturedVideo = {
   id: string;
   title: string;
@@ -43,8 +49,45 @@ export type FeaturedVideo = {
   cover?: string;
 };
 
-export const videos: FeaturedVideo[] = [
+export type UploadedVideo = FeaturedVideo & {
+  source: "upload";
+  videoUrl: string;
+  originalPlatform: "Instagram" | "Facebook";
+};
+
+export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] = [
   {
+    source: "upload",
+    id: "tiger-balm",
+    title: "Tiger Balm",
+    brand: "Tiger Balm Philippines",
+    videoUrl: tigerBalmVideo.url,
+    cover: tigerBalmPoster.url,
+    shareUrl: "https://www.instagram.com/p/Df61l82yE58/?hl=en",
+    originalPlatform: "Instagram",
+  },
+  {
+    source: "upload",
+    id: "astra-ai-1",
+    title: "Astra AI · Video 1",
+    brand: "Astra AI",
+    videoUrl: astraVideoOne.url,
+    cover: astraPosterOne.url,
+    shareUrl: "https://www.instagram.com/reel/De6JhsuS753/?hl=en",
+    originalPlatform: "Instagram",
+  },
+  {
+    source: "upload",
+    id: "astra-ai-2",
+    title: "Astra AI · Video 2",
+    brand: "Astra AI",
+    videoUrl: astraVideoTwo.url,
+    cover: astraPosterTwo.url,
+    shareUrl: "https://www.facebook.com/reel/1657005096028343",
+    originalPlatform: "Facebook",
+  },
+  {
+    source: "tiktok",
     id: "7692637748624280853",
     title: "Huge upgrade for my cat",
     brand: "Pet Tips",

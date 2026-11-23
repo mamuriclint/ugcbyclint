@@ -33,3 +33,4 @@ use the editor.
 - All portfolio copy, brands, videos and socials live in src/data/portfolio.ts so content edits never touch layout code.
 - Theme is a class-based .dark on <html>, set by an inline head script from localStorage to avoid a flash.
 - Store newly downloaded portfolio logos as CDN asset pointers and use their `.url` in portfolio data to keep binary downloads out of the repository.
+- Keep uploaded videos and their poster images as CDN asset pointers, and distinguish uploads from TikTok entries in portfolio data so native players and external embeds can share one video grid.
