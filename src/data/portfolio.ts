@@ -50,6 +50,17 @@ export type FeaturedVideo = {
   views?: number;
 };
 
+// Rounded view labels: 2800 -> "2.8k", 144000 -> "144k", 290251 -> "290.3k".
+export function formatViews(views: number): string {
+  const round = (value: number) => {
+    const fixed = value.toFixed(1);
+    return fixed.endsWith(".0") ? fixed.slice(0, -2) : fixed;
+  };
+  if (views >= 1_000_000) return `${round(views / 1_000_000)}M`;
+  if (views >= 1_000) return `${round(views / 1_000)}k`;
+  return String(views);
+}
+
 export type UploadedVideo = FeaturedVideo & {
   source: "upload";
   videoUrl: string;
@@ -105,6 +116,14 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
     brand: "Pet Tips",
     views: 26051,
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692657785661656341",
+  },
+  {
+    source: "tiktok",
+    id: "7533052619539959047",
+    title: "DIY Cat Scratcher",
+    brand: "Pet Tips",
+    views: 290251,
+    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533052619539959047",
   },
 ];
 

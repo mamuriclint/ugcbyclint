@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import type { FeaturedVideo } from "@/data/portfolio";
+import { formatViews, type FeaturedVideo } from "@/data/portfolio";
 
 export function VideoSourceLink({ video, platform }: { video: FeaturedVideo; platform: string }) {
   return (
@@ -12,7 +12,7 @@ export function VideoSourceLink({ video, platform }: { video: FeaturedVideo; pla
         className="inline-flex flex-wrap items-center gap-1 text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
       >
         View on {platform}
-        {video.views !== undefined ? ` · ${video.views.toLocaleString("en-US")} views` : ""}
+        {video.views !== undefined ? ` · ${formatViews(video.views)} views` : ""}
         <ArrowUpRight className="size-3 shrink-0" />
       </a>
     </figcaption>
