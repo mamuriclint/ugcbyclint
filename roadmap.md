@@ -11,4 +11,6 @@
 - [x] Widen desktop page for three videos per row
 - [x] Explain whether the contact form sends email
 - [x] Add view counts for uploaded videos provided by Clint
-- [ ] Custom domain setup after publishing
+- [ ] Custom domain setup after publishing (ugclint.com connected, DNS verified, certificate pending; site not yet published)
+- [x] Contact form stores messages in the database (contact_submissions)
+- [ ] Email notifications for contact form — waiting on email domain setup dialog completion, then scaffold templates and wire owner email to clintmamuri.ugc@gmail.com

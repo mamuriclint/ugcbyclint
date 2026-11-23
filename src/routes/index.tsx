@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { submitContact } from "@/lib/contact.functions";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
@@ -33,12 +35,34 @@ function Index() {
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const submit = useServerFn(submitContact);
+  const [formState, setFormState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [formError, setFormError] = useState("");
+  const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`Collab inquiry from ${f.get("name")}`);
-    const body = encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setFormState("sending");
+    setFormError("");
+    try {
+      const result = await submit({
+        data: {
+          name: String(f.get("name") ?? ""),
+          email: String(f.get("email") ?? ""),
+          message: String(f.get("message") ?? ""),
+        },
+      });
+      if (result.ok) {
+        setFormState("sent");
+        form.reset();
+      } else {
+        setFormState("error");
+        setFormError(result.error);
+      }
+    } catch {
+      setFormState("error");
+      setFormError("Something went wrong. Please try again.");
+    }
   };
   const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-ring";
 
@@ -138,9 +162,20 @@ function Index() {
             <input name="name" required placeholder="Your name" className={input} />
             <input name="email" type="email" required placeholder="Your email" className={input} />
             <textarea name="message" required rows={4} placeholder="Tell me about your brand…" className={`${input} sm:col-span-2`} />
-            <button className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5 sm:col-span-2 sm:justify-self-start">
-              Send message
+            <button
+              disabled={formState === "sending"}
+              className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+            >
+              {formState === "sending" ? "Sending…" : "Send message"}
             </button>
+            {formState === "sent" && (
+              <p className="text-sm text-muted-foreground sm:col-span-2">
+                Thanks! Your message is in — I'll get back to you soon.
+              </p>
+            )}
+            {formState === "error" && (
+              <p className="text-sm text-destructive sm:col-span-2">{formError}</p>
+            )}
           </form>
         </Reveal>
       </section>
