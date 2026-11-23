@@ -119,11 +119,11 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
   },
   {
     source: "tiktok",
-    id: "7533052619539959047",
+    id: "7533275101983231250",
     title: "DIY Cat Scratcher",
     brand: "Pet Tips",
     views: 290251,
-    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533052619539959047",
+    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533275101983231250",
   },
 ];
 
