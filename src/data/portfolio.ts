@@ -130,8 +130,8 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
 // Follower counts per platform — update these as they grow.
 export const socials = [
   { label: "TikTok", handle: "@clint.ugc", href: "https://www.tiktok.com/@clint.ugc", followers: 1200 },
-  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/clint.ugc", followers: 480 },
-  { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc", followers: 350 },
+  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/clint.ugc", followers: 379 },
+  { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc", followers: 4700 },
 ];
 
 // Summary stats shown in the intro. Views are summed from the featured videos above.
