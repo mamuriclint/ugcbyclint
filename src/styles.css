@@ -225,11 +225,11 @@
 }
 
 @keyframes availability-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--availability) 65%, transparent); }
-  70% { box-shadow: 0 0 0 7px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
+  0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklch, var(--availability-foreground) 55%, transparent); }
+  50% { transform: scale(1.5); opacity: 0.75; }
+  100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 8px transparent; }
 }
-.availability-dot { animation: availability-pulse 1.8s ease-out infinite; }
+.availability-dot { animation: availability-pulse 1.6s ease-in-out infinite; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   .availability-dot { animation: none; }
 }
