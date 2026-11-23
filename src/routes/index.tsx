@@ -70,20 +70,18 @@ function Index() {
       <section id="brands" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Brands I've worked with</Label>
-          {brands.map((b) => (
-            <div key={b.name} className="rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-3xl">{b.name}</h3>
-                <span className="text-sm text-muted-foreground">{b.type}</span>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {brands.map((b) => (
+              <div key={b.name} className="group flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                {b.logo ? (
+                  <img src={b.logo} alt={`${b.name} logo`} className="max-h-12 w-auto object-contain grayscale transition-all duration-300 group-hover:grayscale-0" />
+                ) : (
+                  <span className="font-serif text-2xl">{b.name}</span>
+                )}
+                <span className="text-xs text-muted-foreground">{b.type}</span>
               </div>
-              <p className="mt-3 text-muted-foreground">{b.summary}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {b.deliverables.map((d) => (
-                  <span key={d} className="rounded-full bg-muted px-3 py-1 text-xs">{d}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </Reveal>
       </section>
 

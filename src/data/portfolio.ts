@@ -8,13 +8,9 @@ export const profile = {
   niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
 };
 
-export const brands = [
-  {
-    name: "Astra AI",
-    type: "Study app campaign",
-    summary: "UGC videos showing how students study smarter with Astra AI.",
-    deliverables: ["Hook-driven testimonial", "App walkthrough", "Study-with-me"],
-  },
+// Add a `logo` (imported image) per brand; without one, the name shows as a wordmark.
+export const brands: { name: string; type: string; logo?: string }[] = [
+  { name: "Astra AI", type: "Study app campaign" },
 ];
 
 // Add `src` (uploaded MP4) and optional `link` (original post) to each video.
