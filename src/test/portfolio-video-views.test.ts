@@ -2,6 +2,23 @@ import { describe, expect, it } from "vitest";
 import { formatViews, videos } from "@/data/portfolio";
 
 describe("Uploaded video view counts", () => {
+  it("replaces TikTok embeds with the matching uploads and preserves original links", () => {
+    const replacements = [
+      ["7533052619539959047", "diy_cat_scratcher.mp4"],
+      ["7692637748624280853", "stainless_litter_box.mp4"],
+      ["7692657785661656341", "cat_wet_food.mp4"],
+    ];
+    for (const [id, filename] of replacements) {
+      const video = videos.find((entry) => entry.id === id);
+      expect(video?.shareUrl).toBe(`https://www.tiktok.com/@clint.ugc/video/${id}`);
+      expect(video?.source).toBe("upload");
+      if (!video || video.source !== "upload") throw new Error("Missing uploaded TikTok video");
+      expect(video.originalPlatform).toBe("TikTok");
+      expect(video.videoUrl.split("/").pop()).toBe(filename);
+      expect(video.cover).toBeTruthy();
+    }
+  });
+
   it("displays featured videos from highest to lowest views", () => {
     expect(videos.map((video) => video.views)).toEqual([290251, 179000, 144000, 74845, 26051, 2800]);
   });

@@ -41,6 +41,12 @@ import astraVideoOne from "@/assets/videos/astra_ai_video_1.mp4.asset.json";
 import astraPosterOne from "@/assets/videos/astra_ai_video_1.jpg.asset.json";
 import astraVideoTwo from "@/assets/videos/astra_ai_video_2.mp4.asset.json";
 import astraPosterTwo from "@/assets/videos/astra_ai_video_2.jpg.asset.json";
+import scratcherVideo from "@/assets/videos/diy_cat_scratcher.mp4.asset.json";
+import scratcherPoster from "@/assets/videos/diy_cat_scratcher.jpg.asset.json";
+import litterBoxVideo from "@/assets/videos/stainless_litter_box.mp4.asset.json";
+import litterBoxPoster from "@/assets/videos/stainless_litter_box.jpg.asset.json";
+import wetFoodVideo from "@/assets/videos/cat_wet_food.mp4.asset.json";
+import wetFoodPoster from "@/assets/videos/cat_wet_food.jpg.asset.json";
 
 // Uploads and TikTok picks are displayed by descending recorded views.
 export type FeaturedVideo = {
@@ -66,7 +72,7 @@ export function formatViews(views: number): string {
 export type UploadedVideo = FeaturedVideo & {
   source: "upload";
   videoUrl: string;
-  originalPlatform: "Instagram" | "Facebook";
+  originalPlatform: "Instagram" | "Facebook" | "TikTok";
 };
 
 const featuredVideos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] = [
@@ -104,27 +110,36 @@ const featuredVideos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[]
     originalPlatform: "Facebook",
   },
   {
-    source: "tiktok",
+    source: "upload",
     id: "7692637748624280853",
     title: "Huge upgrade for my cat",
     brand: "Pet Tips",
     views: 74845,
+    videoUrl: litterBoxVideo.url,
+    cover: litterBoxPoster.url,
+    originalPlatform: "TikTok",
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692637748624280853",
   },
   {
-    source: "tiktok",
+    source: "upload",
     id: "7692657785661656341",
     title: "High quality wet food for all cat ages",
     brand: "Pet Tips",
     views: 26051,
+    videoUrl: wetFoodVideo.url,
+    cover: wetFoodPoster.url,
+    originalPlatform: "TikTok",
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692657785661656341",
   },
   {
-    source: "tiktok",
+    source: "upload",
     id: "7533052619539959047",
     title: "DIY Cat Scratcher",
     brand: "Pet Tips",
     views: 290251,
+    videoUrl: scratcherVideo.url,
+    cover: scratcherPoster.url,
+    originalPlatform: "TikTok",
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533052619539959047",
   },
 ];
