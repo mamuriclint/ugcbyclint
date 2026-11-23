@@ -158,9 +158,6 @@ function Index() {
                 : <TikTokEmbed key={v.id} video={v} />
             ))}
           </div>
-          <p className="mt-6 text-xs text-muted-foreground">
-            More on <a href="https://www.tiktok.com/@clint.ugc" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">TikTok @clint.ugc</a>
-          </p>
         </Reveal>
       </section>
 
