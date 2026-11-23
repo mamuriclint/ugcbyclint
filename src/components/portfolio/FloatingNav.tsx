@@ -8,7 +8,7 @@ const items = [
   { id: "intro", label: "Home", Icon: Home },
   { id: "brands", label: "Brands", Icon: Briefcase },
   { id: "videos", label: "Videos", Icon: Play },
-  { id: "find-me", label: "Contact Me", Icon: Mail },
+  { id: "find-me", label: "Find Me", Icon: Mail },
 ];
 
 export function FloatingNav() {
@@ -56,7 +56,7 @@ export function FloatingNav() {
   };
 
   return (
-    <nav aria-label="Portfolio sections" className="rise fixed bottom-6 left-1/2 z-50 -translate-x-1/2 [animation-delay:600ms]">
+    <nav aria-label="Portfolio sections" className="rise fixed top-4 left-1/2 z-50 -translate-x-1/2 [animation-delay:600ms]">
       <div className="flex items-center gap-1 rounded-full bg-nav p-1.5 text-nav-foreground shadow-2xl">
         {items.map(({ id, label, Icon }) => (
           <Button asChild variant="ghost"

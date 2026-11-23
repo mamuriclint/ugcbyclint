@@ -79,7 +79,7 @@ function Index() {
   const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-ring";
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pb-40">
+    <main className="mx-auto max-w-6xl px-6 pb-16">
       <section id="intro" className="flex min-h-[92vh] flex-col justify-center pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div>
@@ -102,10 +102,6 @@ function Index() {
                   {n}
                 </span>
               ))}
-            </div>
-            <div className="rise mt-8 flex gap-3 [animation-delay:900ms]">
-              <a href="#videos" className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5">See my work</a>
-              <a href="#find-me" className="rounded-full border border-input px-6 py-3 text-sm transition-colors hover:bg-accent">Find me</a>
             </div>
             <dl className="rise mt-10 grid max-w-lg grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 [animation-delay:1050ms]">
               {[
