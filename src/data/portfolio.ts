@@ -9,6 +9,14 @@ export const profile = {
   availability: "Available for collaborations",
   bookingUrl: "https://cal.com/clint-dawfej/15min",
   replyTime: "Usually replies within 24 hours",
+  // Countries visited; `current: true` marks where Clint is now.
+  countries: [
+    { name: "Philippines", code: "ph", current: true },
+    { name: "Hong Kong", code: "hk" },
+    { name: "Macau", code: "mo" },
+    { name: "Taiwan", code: "tw" },
+    { name: "Thailand", code: "th" },
+  ] as { name: string; code: string; current?: boolean }[],
   niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
 };
 

@@ -27,3 +27,4 @@
 - [x] Contact form stores messages in the database (contact_submissions)
 - [x] Configure managed email templates and wire contact messages to the portfolio owner's email
 - [ ] Activate live email delivery — notify.ugclint.com DNS verification pending; app must be published
+- [x] Travel flags row (current country highlighted)

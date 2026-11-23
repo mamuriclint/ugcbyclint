@@ -87,6 +87,21 @@ function Index() {
             <p className="rise mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground [animation-delay:100ms]">
               UGC Creator · {profile.location}
             </p>
+            <ul aria-label="Countries visited" className="rise mb-6 flex items-center gap-2 [animation-delay:150ms]">
+              {profile.countries.map((c) => (
+                <li key={c.code} title={c.current ? `${c.name} · currently here` : c.name}>
+                  <img
+                    src={`https://flagcdn.com/w40/${c.code}.png`}
+                    alt={c.current ? `${c.name} (currently here)` : c.name}
+                    width={20}
+                    height={14}
+                    className={c.current
+                      ? "h-3.5 w-5 rounded-[2px] object-cover ring-2 ring-availability-foreground ring-offset-2 ring-offset-background"
+                      : "h-3.5 w-5 rounded-[2px] object-cover opacity-60 transition-opacity hover:opacity-100"}
+                  />
+                </li>
+              ))}
+            </ul>
             <h1 className="rise font-serif text-5xl leading-[1.02] sm:text-7xl [animation-delay:200ms]">
               Hi, I'm {profile.name}.
               <br />
