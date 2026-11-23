@@ -11,6 +11,7 @@ import { brands, formatViews, profile, socials, stats, videos } from "@/data/por
 import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
 import { Badge } from "@/components/ui/badge";
 import { CustomPointer } from "@/components/portfolio/InteractionEffects";
+import { VisitorCounts } from "@/components/portfolio/VisitorCounts";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -220,8 +221,9 @@ function Index() {
         </Reveal>
       </section>
 
-      <footer className="pt-10 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {profile.name} · UGC Creator
+      <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-10 text-xs text-muted-foreground max-sm:justify-center">
+        <span className="whitespace-nowrap">© {new Date().getFullYear()} {profile.footerName}</span>
+        <VisitorCounts />
       </footer>
       <FloatingNav />
       <CustomPointer />

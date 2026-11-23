@@ -38,12 +38,68 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_presence: {
+        Row: {
+          counted: boolean
+          last_page_id: string | null
+          last_seen: string
+          visitor_id: string
+        }
+        Insert: {
+          counted?: boolean
+          last_page_id?: string | null
+          last_seen?: string
+          visitor_id: string
+        }
+        Update: {
+          counted?: boolean
+          last_page_id?: string | null
+          last_seen?: string
+          visitor_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_stats: {
+        Row: {
+          id: string
+          total_views: number
+        }
+        Insert: {
+          id: string
+          total_views?: number
+        }
+        Update: {
+          id?: string
+          total_views?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_portfolio_counts: {
+        Args: never
+        Returns: {
+          total_views: number
+          viewing_now: number
+        }[]
+      }
+      record_portfolio_visit: {
+        Args: { _count_view: boolean; _visitor_id: string }
+        Returns: {
+          total_views: number
+          viewing_now: number
+        }[]
+      }
+      track_portfolio_page: {
+        Args: { _count_view: boolean; _page_id: string; _visitor_id: string }
+        Returns: {
+          total_views: number
+          viewing_now: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

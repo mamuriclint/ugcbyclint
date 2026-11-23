@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add real live viewers and total page views on the same footer line, labeled UGC by Clint
+
 - [x] Verify ugclint.com in Google Search Console and submit its live sitemap
 
 - [x] Fix approved sitemap and social-preview findings; verify the portfolio preview

@@ -42,3 +42,4 @@ use the editor.
 - Keep app email templates in the React Email registry and load the sending helper only inside server handlers; managed delivery requires no local email queue or email tables.
 - Derive sitemap URLs from required route-level sitemap decisions using the shared inventory helper; exclude internal endpoints and omit lastmod without authoritative page timestamps so discovery stays accurate.
 - Omit relative asset-pointer image tags from route metadata and let hosting supply the absolute social preview so external crawlers never receive an invalid image URL.
+- Keep footer visitor counts separate from video metrics and managed Analytics: session-only tab IDs and per-document page IDs heartbeat through aggregate-only database RPCs; exclude previews, deduplicate reloads and retries, and never invent counts.

@@ -1,6 +1,7 @@
 // Edit this file to update the portfolio content.
 export const profile = {
   name: "Clint",
+  footerName: "UGC by Clint",
   location: "Philippines",
   pitch: "I make content that feels real.",
   bio: "Authentic, scroll-stopping short videos for brands in study, skincare, tech, pets and travel.",

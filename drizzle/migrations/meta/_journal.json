@@ -8,6 +8,34 @@
       "when": 1795403687688,
       "tag": "0000_create_contact_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795409468467,
+      "tag": "0001_add_portfolio_visitor_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795409505519,
+      "tag": "0002_make_visitor_counts_idempotent",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795409724425,
+      "tag": "0003_deduplicate_live_viewers_on_reload",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795409860302,
+      "tag": "0004_restrict_visitor_table_access",
+      "breakpoints": true
     }
   ]
 }
