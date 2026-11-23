@@ -4,7 +4,7 @@ export const profile = {
   footerName: "UGC by Clint",
   location: "Philippines",
   pitch: "I make content that feels real.",
-  bio: "Authentic, scroll-stopping short videos for brands in study, skincare, tech, pets and travel.",
+  bio: "Real-life short videos that show how your product fits into everyday routines, from skincare shelves and desk setups to cat corners and carry-ons.",
   email: "clintmamuri.ugc@gmail.com",
   availability: "Available for collaborations",
   bookingUrl: "https://cal.com/clint-dawfej/15min",
