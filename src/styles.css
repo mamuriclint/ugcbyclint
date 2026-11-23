@@ -183,3 +183,37 @@
 @utility bg-tile {
   background-image: var(--tile);
 }
+
+.custom-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--pointer-x, -100px), var(--pointer-y, -100px), 0);
+}
+.custom-pointer > span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--foreground);
+  background: var(--foreground);
+  transform: translate(-50%, -50%);
+  transition: width .15s ease, height .15s ease, background-color .15s ease;
+}
+.custom-pointer[data-interactive="true"] > span {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+}
+.custom-pointer[data-pressed="true"] > span { width: 8px; height: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .custom-pointer[data-visible="true"] { opacity: 1; }
+  .custom-pointer-active, .custom-pointer-active a, .custom-pointer-active button { cursor: none; }
+  .custom-pointer-active input, .custom-pointer-active textarea, .custom-pointer-active [contenteditable] { cursor: text; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom-pointer > span { transition: none; }
+}

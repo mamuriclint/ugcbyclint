@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add reference-inspired custom mouse pointer and link-click sound with a saved sound toggle
+
 - [x] Sort featured videos from highest to lowest views
 - [x] Add contact reply-time note and collaboration availability badge
 - [x] Make floating navigation track the current section reliably

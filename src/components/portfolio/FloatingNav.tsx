@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Briefcase, Mail, Moon, Play, Sun, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { activeSectionAt } from "@/lib/scroll-spy";
+import { ClickSoundToggle } from "@/components/portfolio/InteractionEffects";
 
 const items = [
   { id: "intro", label: "Intro", Icon: User },
@@ -79,6 +80,7 @@ export function FloatingNav() {
         >
           {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
         </Button>
+        <ClickSoundToggle />
       </div>
     </nav>
   );

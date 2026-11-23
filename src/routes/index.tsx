@@ -10,6 +10,7 @@ import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer"
 import { brands, formatViews, profile, socials, stats, videos } from "@/data/portfolio";
 import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
 import { Badge } from "@/components/ui/badge";
+import { CustomPointer } from "@/components/portfolio/InteractionEffects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -206,6 +207,7 @@ function Index() {
         © {new Date().getFullYear()} {profile.name} · UGC Creator
       </footer>
       <FloatingNav />
+      <CustomPointer />
     </main>
   );
 }

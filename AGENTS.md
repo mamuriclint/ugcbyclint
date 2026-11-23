@@ -37,5 +37,6 @@ use the editor.
 - Render video source labels through one shared link component, using optional recorded view counts so unknown metrics are never fabricated.
 - Derive featured-video order from recorded views in portfolio data, with unknown counts last, so all consumers share the same ranking.
 - Floating navigation uses viewport section positions with scroll/resize updates and a page-end override, so tall sections and dynamic media sizes track reliably.
+- Isolate pointer and click sound in browser effects; preserve native cursors for touch, forms and media, and synthesize quiet audio only on interaction with a persisted mute setting so optional polish cannot block navigation.
 - Contact submissions are saved before sending the fixed owner notification through the managed email helper; notification failures must never discard the submission or trigger duplicate form retries.
 - Keep app email templates in the React Email registry and load the sending helper only inside server handlers; managed delivery requires no local email queue or email tables.
