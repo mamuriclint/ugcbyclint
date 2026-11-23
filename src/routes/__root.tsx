@@ -82,6 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "BqlwtDmGlTTJTUMbuE4ZdVL7bdED-jV6HNUsVKQ9zhw" },
       { title: "Clint — UGC Creator" },
       { name: "description", content: "UGC creator portfolio: authentic short-form videos for brands." },
       { property: "og:title", content: "Clint — UGC Creator" },

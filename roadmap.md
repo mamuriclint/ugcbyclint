@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Verify ugclint.com in Google Search Console and submit its live sitemap
+
 - [x] Fix approved sitemap and social-preview findings; verify the portfolio preview
 
 - [x] Add reference-inspired custom mouse pointer and link-click sound with a saved sound toggle
