@@ -15,6 +15,13 @@ No rates, packages or media kit.
 - A dark pill-shaped menu floats at the bottom with Intro · Brands · Videos · Find me. The current section is highlighted as you scroll.
 - A moon/sun button switches between light and dark mode and remembers the choice. Phones get a compact version.
 
+## Animations (subtle, minimal)
+- Sections gently fade and slide up as you scroll to them.
+- The intro text and niche tags appear one after another when the page loads.
+- Smooth scrolling when you tap a menu item, and the highlight glides to the active item.
+- Cards and video tiles lift slightly when you point at them. Light and dark mode fade into each other.
+- Animations turn off automatically for visitors who set their device to reduce motion.
+
 ## Videos
 - Recommended: upload your video files (MP4) here. They're saved with your site, load fast, play cleanly on the page with no other app's logo or "follow" pop-ups, and keep working even if a post gets deleted.
 - Optional: each video can also link to its original TikTok/Instagram post.
