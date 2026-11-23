@@ -198,8 +198,8 @@ function Index() {
               href={profile.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Book a meeting on Google Calendar"
-              title="Book a meeting on Google Calendar"
+              aria-label="Book a 15-minute call on Cal.com"
+              title="Book a 15-minute call on Cal.com"
               className="transition-all hover:-translate-y-0.5 hover:text-foreground"
             >
               <CalendarDays className="size-5" strokeWidth={1.75} />

@@ -7,7 +7,7 @@ export const profile = {
   bio: "Authentic, scroll-stopping short videos for brands in study, skincare, tech, pets and travel.",
   email: "clintmamuri.ugc@gmail.com",
   availability: "Available for collaborations",
-  bookingUrl: "https://calendar.app.google/h9KJH7Sv1Q7mBXK7A",
+  bookingUrl: "https://cal.com/clint-ugc/15min",
   replyTime: "Usually replies within 24 hours",
   niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
 };
