@@ -17,7 +17,7 @@ export const profile = {
     { name: "Taiwan", code: "tw" },
     { name: "Thailand", code: "th" },
   ] as { name: string; code: string; current?: boolean }[],
-  niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
+  niches: ["Skincare", "Tech", "Pet Care", "Travel", "Lifestyle", "Gaming"],
 };
 
 // Add a `logo` (imported image) per brand; without one, the name shows as a wordmark.

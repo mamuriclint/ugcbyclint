@@ -115,9 +115,9 @@ function Index() {
               <span aria-hidden="true" className="availability-dot size-1.5 shrink-0 rounded-full bg-availability-foreground" />
               {profile.availability}
             </Badge>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
               {profile.niches.map((n, i) => (
-                <span key={n} className="rise rounded-full border border-border px-4 py-1.5 text-sm" style={{ animationDelay: `${450 + i * 80}ms` }}>
+                <span key={n} className="rise rounded-full border border-border px-3 py-1.5 text-center text-sm sm:px-4" style={{ animationDelay: `${450 + i * 80}ms` }}>
                   {n}
                 </span>
               ))}
