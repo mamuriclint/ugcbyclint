@@ -6,6 +6,7 @@ import { Reveal } from "@/components/portfolio/Reveal";
 import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
 import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer";
 import { brands, profile, socials, videos } from "@/data/portfolio";
+import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,28 +45,36 @@ function Index() {
   return (
     <main className="mx-auto max-w-6xl px-6 pb-40">
       <section id="intro" className="flex min-h-[92vh] flex-col justify-center pt-20">
-        <div className="rise mb-8 flex size-20 items-center justify-center rounded-full bg-muted font-serif text-3xl">
-          {profile.name[0]}
-        </div>
-        <p className="rise mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground [animation-delay:100ms]">
-          UGC Creator · {profile.location}
-        </p>
-        <h1 className="rise font-serif text-5xl leading-[1.02] sm:text-7xl [animation-delay:200ms]">
-          Hi, I'm {profile.name}.
-          <br />
-          <span className="italic text-muted-foreground">{profile.pitch}</span>
-        </h1>
-        <p className="rise mt-6 max-w-lg text-muted-foreground [animation-delay:350ms]">{profile.bio}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {profile.niches.map((n, i) => (
-            <span key={n} className="rise rounded-full border border-border px-4 py-1.5 text-sm" style={{ animationDelay: `${450 + i * 80}ms` }}>
-              {n}
-            </span>
-          ))}
-        </div>
-        <div className="rise mt-8 flex gap-3 [animation-delay:900ms]">
-          <a href="#videos" className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5">See my work</a>
-          <a href="#find-me" className="rounded-full border border-input px-6 py-3 text-sm transition-colors hover:bg-accent">Find me</a>
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="rise mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground [animation-delay:100ms]">
+              UGC Creator · {profile.location}
+            </p>
+            <h1 className="rise font-serif text-5xl leading-[1.02] sm:text-7xl [animation-delay:200ms]">
+              Hi, I'm {profile.name}.
+              <br />
+              <span className="italic text-muted-foreground">{profile.pitch}</span>
+            </h1>
+            <p className="rise mt-6 max-w-lg text-muted-foreground [animation-delay:350ms]">{profile.bio}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {profile.niches.map((n, i) => (
+                <span key={n} className="rise rounded-full border border-border px-4 py-1.5 text-sm" style={{ animationDelay: `${450 + i * 80}ms` }}>
+                  {n}
+                </span>
+              ))}
+            </div>
+            <div className="rise mt-8 flex gap-3 [animation-delay:900ms]">
+              <a href="#videos" className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5">See my work</a>
+              <a href="#find-me" className="rounded-full border border-input px-6 py-3 text-sm transition-colors hover:bg-accent">Find me</a>
+            </div>
+          </div>
+          <div className="rise mx-auto w-full max-w-xs [animation-delay:400ms] lg:max-w-sm">
+            <img
+              src={profilePhoto.url}
+              alt={`Portrait of ${profile.name}`}
+              className="aspect-[3/4] w-full rounded-3xl border border-border object-cover object-top shadow-xl"
+            />
+          </div>
         </div>
       </section>
 
