@@ -84,8 +84,8 @@ function Index() {
               <span className="italic text-muted-foreground">{profile.pitch}</span>
             </h1>
             <p className="rise mt-6 max-w-lg text-muted-foreground [animation-delay:350ms]">{profile.bio}</p>
-            <Badge variant="outline" className="rise mt-4 gap-2 rounded-full px-3 py-1.5 font-normal [animation-delay:400ms]">
-              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-foreground" />
+            <Badge variant="available" className="rise mt-4 gap-2 rounded-full px-3 py-1.5 font-semibold [animation-delay:400ms]">
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-availability-foreground" />
               {profile.availability}
             </Badge>
             <div className="mt-6 flex flex-wrap gap-2">

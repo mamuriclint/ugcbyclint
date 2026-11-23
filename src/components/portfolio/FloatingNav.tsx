@@ -5,7 +5,7 @@ import { activeSectionAt } from "@/lib/scroll-spy";
 import { ClickSoundToggle } from "@/components/portfolio/InteractionEffects";
 
 const items = [
-  { id: "intro", label: "Intro", Icon: User },
+  { id: "intro", label: "Home", Icon: User },
   { id: "brands", label: "Brands", Icon: Briefcase },
   { id: "videos", label: "Videos", Icon: Play },
   { id: "find-me", label: "Find me", Icon: Mail },
