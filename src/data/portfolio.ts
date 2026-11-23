@@ -93,6 +93,13 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
     brand: "Pet Tips",
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692637748624280853",
   },
+  {
+    source: "tiktok",
+    id: "7692657785661656341",
+    title: "High quality wet food for all cat ages",
+    brand: "Pet Tips",
+    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692657785661656341",
+  },
 ];
 
 export const socials = [
