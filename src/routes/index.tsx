@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: `${profile.name} — UGC Creator Portfolio` },
+      { title: "UGC by Clint" },
       { name: "description", content: `${profile.name} creates authentic UGC videos for study, skincare, tech, pet and travel brands.` },
       { property: "og:title", content: `${profile.name} — UGC Creator Portfolio` },
       { property: "og:description", content: "Authentic, scroll-stopping short videos for brands." },
