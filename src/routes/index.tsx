@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { CustomPointer } from "@/components/portfolio/InteractionEffects";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: `${profile.name} — UGC Creator Portfolio` },
@@ -21,8 +22,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Authentic, scroll-stopping short videos for brands." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: profilePhoto.url },
-      { name: "twitter:image", content: profilePhoto.url },
+      // This asset pointer is relative. Hosting supplies the absolute social preview.
     ],
   }),
   component: Index,

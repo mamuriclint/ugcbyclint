@@ -40,3 +40,5 @@ use the editor.
 - Isolate pointer and click sound in browser effects; preserve native cursors for touch, forms and media, and synthesize quiet audio only on interaction with a persisted mute setting so optional polish cannot block navigation.
 - Contact submissions are saved before sending the fixed owner notification through the managed email helper; notification failures must never discard the submission or trigger duplicate form retries.
 - Keep app email templates in the React Email registry and load the sending helper only inside server handlers; managed delivery requires no local email queue or email tables.
+- Derive sitemap URLs from required route-level sitemap decisions using the shared inventory helper; exclude internal endpoints and omit lastmod without authoritative page timestamps so discovery stays accurate.
+- Omit relative asset-pointer image tags from route metadata and let hosting supply the absolute social preview so external crawlers never receive an invalid image URL.
