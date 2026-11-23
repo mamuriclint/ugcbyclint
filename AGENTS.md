@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio
+- All portfolio copy, brands, videos and socials live in src/data/portfolio.ts so content edits never touch layout code.
+- Theme is a class-based .dark on <html>, set by an inline head script from localStorage to avoid a flash.
