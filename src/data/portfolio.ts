@@ -9,8 +9,25 @@ export const profile = {
 };
 
 // Add a `logo` (imported image) per brand; without one, the name shows as a wordmark.
+import astraLogo from "@/assets/brands/astra.png";
+import catsofbgcLogo from "@/assets/brands/catsofbgc.png";
+import luxeorganixLogo from "@/assets/brands/luxeorganix.png";
+import shopeeLogo from "@/assets/brands/shopee.png";
+import tigerbalmLogo from "@/assets/brands/tigerbalm.png";
+import tiktokLogo from "@/assets/brands/tiktok.png";
+import yopeLogo from "@/assets/brands/yope.png";
+
 export const brands: { name: string; type: string; logo?: string }[] = [
-  { name: "Astra AI", type: "Study app campaign" },
+  { name: "Astra AI", type: "Study app", logo: astraLogo },
+  { name: "Luscious Recipe", type: "Pet treats" },
+  { name: "Shopee PH", type: "E-commerce", logo: shopeeLogo },
+  { name: "Tiger Balm Philippines", type: "Wellness", logo: tigerbalmLogo },
+  { name: "Luxe Organix", type: "Skincare", logo: luxeorganixLogo },
+  { name: "Veravit", type: "Pet nutrition" },
+  { name: "TikTok Philippines", type: "Social platform", logo: tiktokLogo },
+  { name: "Cats of BGC", type: "Pet community", logo: catsofbgcLogo },
+  { name: "Easy Scoop", type: "Ice cream" },
+  { name: "Yope", type: "Skincare", logo: yopeLogo },
 ];
 
 // Add `src` (uploaded MP4) and optional `link` (original post) to each video.
