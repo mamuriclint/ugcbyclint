@@ -4,7 +4,7 @@ export const profile = {
   location: "Philippines",
   pitch: "I make content that feels real.",
   bio: "Authentic, scroll-stopping short videos for brands in study, skincare, tech, pets and travel.",
-  email: "hello@clintugc.com",
+  email: "clintmamuri.ugc@gmail.com",
   niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
 };
 
@@ -25,7 +25,7 @@ export const videos: { title: string; brand: string; src?: string; poster?: stri
 ];
 
 export const socials = [
-  { label: "TikTok", handle: "@clint.ugc", href: "https://www.tiktok.com/" },
-  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/" },
-  { label: "YouTube", handle: "@clintugc", href: "https://www.youtube.com/" },
+  { label: "TikTok", handle: "@clint.ugc", href: "https://www.tiktok.com/@clint.ugc" },
+  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/clint.ugc" },
+  { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc" },
 ];
