@@ -8,7 +8,7 @@ const items = [
   { id: "intro", label: "Home", Icon: Home },
   { id: "brands", label: "Brands", Icon: Briefcase },
   { id: "videos", label: "Videos", Icon: Play },
-  { id: "find-me", label: "Find me", Icon: Mail },
+  { id: "find-me", label: "Contact Me", Icon: Mail },
 ];
 
 export function FloatingNav() {

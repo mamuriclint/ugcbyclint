@@ -126,17 +126,19 @@ function Index() {
       <section id="brands" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Brands I've worked with</Label>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {brands.map((b) => (
-              <div key={b.name} className="group flex aspect-[3/2] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                {b.logo ? (
-                  <img src={b.logo} alt={`${b.name} logo`} className="max-h-12 w-auto max-w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0" />
-                ) : (
-                  <span className="font-serif text-2xl">{b.name}</span>
-                )}
-                <span className="text-xs text-muted-foreground">{b.type}</span>
-              </div>
-            ))}
+          <div className="marquee-mask overflow-hidden">
+            <div className="marquee-track flex w-max gap-3 hover:[animation-play-state:paused]">
+              {[...brands, ...brands].map((b, i) => (
+                <div key={`${b.name}-${i}`} aria-hidden={i >= brands.length} className="group flex h-24 w-40 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 text-center">
+                  {b.logo ? (
+                    <img src={b.logo} alt={`${b.name} logo`} className="max-h-9 w-auto max-w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0" />
+                  ) : (
+                    <span className="font-serif text-lg">{b.name}</span>
+                  )}
+                  <span className="text-[11px] text-muted-foreground">{b.type}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
       </section>

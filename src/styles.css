@@ -223,3 +223,11 @@
 @media (prefers-reduced-motion: reduce) {
   .custom-pointer > span { transition: none; }
 }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 0.375rem)); } }
+.marquee-track { animation: marquee 35s linear infinite; }
+.marquee-mask { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-mask { overflow-x: auto; }
+}
