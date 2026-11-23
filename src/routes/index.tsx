@@ -161,24 +161,20 @@ function Index() {
         <Reveal>
           <Label>Where to find me</Label>
           <h2 className="mb-8 font-serif text-4xl sm:text-5xl">Let's make something <span className="italic text-muted-foreground">together.</span></h2>
-          <div className="border-t border-border">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group flex items-center justify-between border-b border-border py-5 transition-colors hover:text-muted-foreground">
-                <span className="text-lg">{s.label}</span>
-                <span className="flex items-center gap-1 text-muted-foreground">
-                  <span className="hidden text-xs sm:inline">{formatViews(s.followers)} followers ·</span>
-                  {s.handle}
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </a>
+              <span key={s.label} className="flex items-center gap-3">
+                <a href={s.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-0.5 underline-offset-4 transition-colors hover:text-foreground hover:underline">
+                  {s.label}
+                  <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                </a>
+                <span aria-hidden>·</span>
+              </span>
             ))}
-            <div className="flex items-center justify-between border-b border-border py-5">
-              <span className="text-lg">Email</span>
-              <button onClick={copy} className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
-                {profile.email}
-                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-              </button>
-            </div>
+            <a href={`mailto:${profile.email}`} onClick={(e) => { e.preventDefault(); copy(); }} title={profile.email} className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-foreground hover:underline">
+              {copied ? "Copied" : "Email"}
+              {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+            </a>
           </div>
           <form onSubmit={send} className="mt-10 grid gap-3 sm:grid-cols-2">
             <p className="mb-1 text-sm text-muted-foreground sm:col-span-2">{profile.replyTime}</p>

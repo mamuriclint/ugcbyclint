@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Briefcase, Mail, Moon, Play, Sun, User } from "lucide-react";
+import { Briefcase, Home, Mail, Moon, Play, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { activeSectionAt } from "@/lib/scroll-spy";
 import { ClickSoundToggle } from "@/components/portfolio/InteractionEffects";
 
 const items = [
-  { id: "intro", label: "Home", Icon: User },
+  { id: "intro", label: "Home", Icon: Home },
   { id: "brands", label: "Brands", Icon: Briefcase },
   { id: "videos", label: "Videos", Icon: Play },
   { id: "find-me", label: "Find me", Icon: Mail },
@@ -66,7 +66,7 @@ export function FloatingNav() {
             }`}
           >
             <a href={`#${id}`} aria-label={label} aria-current={active === id ? "location" : undefined} title={label}>
-            <Icon className="size-4 sm:hidden" />
+            <Icon className="size-4" />
             <span className="hidden sm:inline">{label}</span>
             </a>
           </Button>
