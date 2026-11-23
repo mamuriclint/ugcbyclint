@@ -127,8 +127,17 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
   },
 ];
 
+// Follower counts per platform — update these as they grow.
 export const socials = [
-  { label: "TikTok", handle: "@clint.ugc", href: "https://www.tiktok.com/@clint.ugc" },
-  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/clint.ugc" },
-  { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc" },
+  { label: "TikTok", handle: "@clint.ugc", href: "https://www.tiktok.com/@clint.ugc", followers: 1200 },
+  { label: "Instagram", handle: "@clint.ugc", href: "https://www.instagram.com/clint.ugc", followers: 480 },
+  { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc", followers: 350 },
 ];
+
+// Summary stats shown in the intro. Views are summed from the featured videos above.
+export const stats = {
+  totalViews: videos.reduce((sum, v) => sum + (v.views ?? 0), 0),
+  totalFollowers: socials.reduce((sum, s) => sum + s.followers, 0),
+  brandCount: brands.length,
+  videoCount: videos.length,
+};

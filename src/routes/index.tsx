@@ -7,7 +7,7 @@ import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
 import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer";
-import { brands, profile, socials, videos } from "@/data/portfolio";
+import { brands, formatViews, profile, socials, stats, videos } from "@/data/portfolio";
 import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -93,6 +93,19 @@ function Index() {
               <a href="#videos" className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5">See my work</a>
               <a href="#find-me" className="rounded-full border border-input px-6 py-3 text-sm transition-colors hover:bg-accent">Find me</a>
             </div>
+            <dl className="rise mt-10 grid max-w-lg grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 [animation-delay:1050ms]">
+              {[
+                { value: `${formatViews(stats.totalViews)}+`, label: "Total views" },
+                { value: `${formatViews(stats.totalFollowers)}+`, label: "Followers" },
+                { value: String(stats.brandCount), label: "Brands" },
+                { value: String(stats.videoCount), label: "Videos" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <dd className="font-serif text-3xl">{s.value}</dd>
+                  <dt className="mt-1 text-xs uppercase tracking-[0.15em] text-muted-foreground">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="rise mx-auto w-full max-w-xs [animation-delay:400ms] lg:max-w-sm">
             <img
@@ -147,6 +160,7 @@ function Index() {
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group flex items-center justify-between border-b border-border py-5 transition-colors hover:text-muted-foreground">
                 <span className="text-lg">{s.label}</span>
                 <span className="flex items-center gap-1 text-muted-foreground">
+                  <span className="hidden text-xs sm:inline">{formatViews(s.followers)} followers ·</span>
                   {s.handle}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
