@@ -19,8 +19,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "UGC by Clint" },
       { name: "description", content: `${profile.name} creates authentic UGC videos for study, skincare, tech, pet and travel brands.` },
-      { property: "og:title", content: `${profile.name} — UGC Creator Portfolio` },
-      { property: "og:description", content: "Authentic, scroll-stopping short videos for brands." },
+      { property: "og:title", content: "UGC by Clint" },
+      { property: "og:description", content: `${profile.name} creates authentic UGC videos for study, skincare, tech, pet and travel brands.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       // This asset pointer is relative. Hosting supplies the absolute social preview.
