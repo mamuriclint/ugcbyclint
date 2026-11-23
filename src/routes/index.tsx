@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
-import { Check, Facebook, Instagram, Mail } from "lucide-react";
+import { CalendarDays, Check, Facebook, Instagram, Mail } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -194,18 +194,39 @@ function Index() {
             >
               {copied ? <Check className="size-5" strokeWidth={1.75} /> : <Mail className="size-5" strokeWidth={1.75} />}
             </a>
+            <a
+              href={profile.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Book a meeting on Google Calendar"
+              title="Book a meeting on Google Calendar"
+              className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+            >
+              <CalendarDays className="size-5" strokeWidth={1.75} />
+            </a>
           </div>
           <form onSubmit={send} className="mt-10 grid gap-3 sm:grid-cols-2">
             <p className="mb-1 text-sm text-muted-foreground sm:col-span-2">{profile.replyTime}</p>
             <input name="name" required placeholder="Your name" className={input} />
             <input name="email" type="email" required placeholder="Your email" className={input} />
             <textarea name="message" required rows={4} placeholder="For work, collabs & everything else…" className={`${input} sm:col-span-2`} />
-            <button
-              disabled={formState === "sending"}
-              className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
-            >
-              {formState === "sending" ? "Sending…" : "Send message"}
-            </button>
+            <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+              <button
+                disabled={formState === "sending"}
+                className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              >
+                {formState === "sending" ? "Sending…" : "Send message"}
+              </button>
+              <a
+                href={profile.bookingUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-transform hover:-translate-y-0.5"
+              >
+                <CalendarDays className="size-4" strokeWidth={1.75} />
+                Book a call
+              </a>
+            </div>
             {formState === "sent" && (
               <p className="text-sm text-muted-foreground sm:col-span-2">
                 Thanks! Your message is in — I'll get back to you soon.
