@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Check, Facebook, Instagram, Mail } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -30,6 +30,14 @@ export const Route = createFileRoute("/")({
 
 function Label({ children }: { children: string }) {
   return <p className="mb-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">{children}</p>;
+}
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M9 12a4 4 0 1 0 4 4V4c.6 2.5 2.4 4.3 5 4.7" />
+    </svg>
+  );
 }
 
 function Index() {
@@ -163,19 +171,34 @@ function Index() {
         <Reveal>
           <Label>Where to find me</Label>
           <h2 className="mb-8 font-serif text-4xl sm:text-5xl">Let's make something <span className="italic text-muted-foreground">together.</span></h2>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-6 text-muted-foreground">
             {socials.map((s) => (
-              <span key={s.label} className="flex items-center gap-3">
-                <a href={s.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-0.5 underline-offset-4 transition-colors hover:text-foreground hover:underline">
-                  {s.label}
-                  <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
-                </a>
-                <span aria-hidden>·</span>
-              </span>
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${s.label} ${s.handle}`}
+                title={`${s.label} ${s.handle}`}
+                className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+              >
+                {s.label === "TikTok" ? (
+                  <TikTokIcon className="size-5" />
+                ) : s.label === "Instagram" ? (
+                  <Instagram className="size-5" strokeWidth={1.75} />
+                ) : (
+                  <Facebook className="size-5" strokeWidth={1.75} />
+                )}
+              </a>
             ))}
-            <a href={`mailto:${profile.email}`} onClick={(e) => { e.preventDefault(); copy(); }} title={profile.email} className="inline-flex items-center gap-1 underline-offset-4 transition-colors hover:text-foreground hover:underline">
-              {copied ? "Copied" : "Email"}
-              {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
+            <a
+              href={`mailto:${profile.email}`}
+              onClick={(e) => { e.preventDefault(); copy(); }}
+              aria-label={copied ? "Email address copied" : `Copy email address ${profile.email}`}
+              title={copied ? "Copied!" : profile.email}
+              className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+            >
+              {copied ? <Check className="size-5" strokeWidth={1.75} /> : <Mail className="size-5" strokeWidth={1.75} />}
             </a>
           </div>
           <form onSubmit={send} className="mt-10 grid gap-3 sm:grid-cols-2">
