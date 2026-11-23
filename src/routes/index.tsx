@@ -199,7 +199,7 @@ function Index() {
             <p className="mb-1 text-sm text-muted-foreground sm:col-span-2">{profile.replyTime}</p>
             <input name="name" required placeholder="Your name" className={input} />
             <input name="email" type="email" required placeholder="Your email" className={input} />
-            <textarea name="message" required rows={4} placeholder="Tell me about your brand…" className={`${input} sm:col-span-2`} />
+            <textarea name="message" required rows={4} placeholder="For work, collabs & everything else…" className={`${input} sm:col-span-2`} />
             <button
               disabled={formState === "sending"}
               className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
