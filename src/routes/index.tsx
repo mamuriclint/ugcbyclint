@@ -90,14 +90,13 @@ function Index() {
             <div className="rise mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground [animation-delay:150ms]">
               {profile.countries.filter((c) => c.current).map((c) => (
                 <span key={c.code} className="inline-flex items-center gap-1.5">
-                  Currently in
+                  <span aria-label="Currently in">📍</span>
                   <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} className="h-3.5 w-5 rounded-[2px] object-cover" />
                   <span className="text-foreground">{c.name}</span>
                 </span>
               ))}
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">
-                Been to
                 <ul aria-label="Countries visited" className="flex items-center gap-1.5">
                   {profile.countries.filter((c) => !c.current).map((c) => (
                     <li key={c.code} title={c.name}>
