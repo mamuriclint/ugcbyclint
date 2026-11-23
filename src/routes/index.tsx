@@ -151,7 +151,7 @@ function Index() {
       <section id="videos" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Sample videos</Label>
-          <div className="mx-auto grid max-w-xs gap-x-5 gap-y-8 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
             {videos.map((v) => (
               v.source === "upload"
                 ? <UploadedVideoPlayer key={v.id} video={v} />
