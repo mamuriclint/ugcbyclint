@@ -42,7 +42,7 @@ function Index() {
   const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-ring";
 
   return (
-    <main className="mx-auto max-w-3xl px-6 pb-40">
+    <main className="mx-auto max-w-6xl px-6 pb-40">
       <section id="intro" className="flex min-h-[92vh] flex-col justify-center pt-20">
         <div className="rise mb-8 flex size-20 items-center justify-center rounded-full bg-muted font-serif text-3xl">
           {profile.name[0]}
@@ -90,7 +90,7 @@ function Index() {
       <section id="videos" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Sample videos</Label>
-          <div className="mx-auto grid max-w-xs gap-x-5 gap-y-8 sm:max-w-none sm:grid-cols-2">
+          <div className="mx-auto grid max-w-xs gap-x-5 gap-y-8 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3">
             {videos.map((v) => (
               v.source === "upload"
                 ? <UploadedVideoPlayer key={v.id} video={v} />

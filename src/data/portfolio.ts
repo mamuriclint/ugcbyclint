@@ -47,6 +47,7 @@ export type FeaturedVideo = {
   brand: string;
   shareUrl: string;
   cover?: string;
+  views?: number;
 };
 
 export type UploadedVideo = FeaturedVideo & {
@@ -91,6 +92,7 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
     id: "7692637748624280853",
     title: "Huge upgrade for my cat",
     brand: "Pet Tips",
+    views: 74845,
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692637748624280853",
   },
   {
@@ -98,6 +100,7 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
     id: "7692657785661656341",
     title: "High quality wet food for all cat ages",
     brand: "Pet Tips",
+    views: 26051,
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692657785661656341",
   },
 ];

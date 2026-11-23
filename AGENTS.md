@@ -34,3 +34,4 @@ use the editor.
 - Theme is a class-based .dark on <html>, set by an inline head script from localStorage to avoid a flash.
 - Store newly downloaded portfolio logos as CDN asset pointers and use their `.url` in portfolio data to keep binary downloads out of the repository.
 - Keep uploaded videos and their poster images as CDN asset pointers, and distinguish uploads from TikTok entries in portfolio data so native players and external embeds can share one video grid.
+- Render video source labels through one shared link component, using optional recorded view counts so unknown metrics are never fabricated.

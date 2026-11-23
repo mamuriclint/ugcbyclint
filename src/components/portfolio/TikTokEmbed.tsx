@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Play } from "lucide-react";
+import type { FeaturedVideo } from "@/data/portfolio";
+import { VideoSourceLink } from "./VideoSourceLink";
 
 declare global {
   interface Window {
@@ -15,14 +17,6 @@ function loadEmbedScript() {
   s.async = true;
   document.body.appendChild(s);
 }
-
-export type FeaturedVideo = {
-  id: string;
-  title: string;
-  brand: string;
-  shareUrl: string;
-  cover?: string;
-};
 
 export function TikTokEmbed({ video }: { video: FeaturedVideo }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -58,10 +52,7 @@ export function TikTokEmbed({ video }: { video: FeaturedVideo }) {
           </section>
         </blockquote>
       </div>
-      <figcaption className="mt-3 flex justify-between gap-2 text-sm">
-        <span className="truncate">{video.title}</span>
-        <span className="shrink-0 text-muted-foreground">{video.brand}</span>
-      </figcaption>
+      <VideoSourceLink video={video} platform="TikTok" />
     </figure>
   );
 }
