@@ -1,0 +1,5 @@
+- [x] Update the five brand descriptions.
+- [x] Replace Astra AI, Luscious Recipe, Veravit, Yope, and TikTok logos with verified source images.
+- [x] Inspect and install the newly supplied direct Easy Scoop logo image.
+- [x] Extract and install the Luxe Organix wordmark from the newly supplied image.
+- [x] Verify the logo grid on desktop and mobile.

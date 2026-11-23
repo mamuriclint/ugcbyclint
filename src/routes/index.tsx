@@ -72,9 +72,9 @@ function Index() {
           <Label>Brands I've worked with</Label>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {brands.map((b) => (
-              <div key={b.name} className="group flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div key={b.name} className="group flex aspect-[3/2] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 {b.logo ? (
-                  <img src={b.logo} alt={`${b.name} logo`} className="max-h-12 w-auto object-contain grayscale transition-all duration-300 group-hover:grayscale-0" />
+                  <img src={b.logo} alt={`${b.name} logo`} className="max-h-12 w-auto max-w-full object-contain grayscale transition-all duration-300 group-hover:grayscale-0" />
                 ) : (
                   <span className="font-serif text-2xl">{b.name}</span>
                 )}
