@@ -142,10 +142,18 @@ export const platformViews = {
   facebook: 1300000,
 };
 
+// Lifetime video counts per platform. TikTok is the full account count
+// (last counted Nov 2026); Instagram and Facebook are self-reported totals.
+export const platformVideos = {
+  tiktok: 142,
+  instagram: 71,
+  facebook: 61,
+};
+
 // Summary stats shown in the intro.
 export const stats = {
   totalViews: platformViews.tiktok + platformViews.instagram + platformViews.facebook,
   totalFollowers: socials.reduce((sum, s) => sum + s.followers, 0),
   brandCount: brands.length,
-  videoCount: videos.length,
+  videoCount: platformVideos.tiktok + platformVideos.instagram + platformVideos.facebook,
 };
