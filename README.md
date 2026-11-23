@@ -1,37 +1,38 @@
 # UGC by Clint
 
-I just started as a UGC Content Creator three months ago with only one campaign finished for one brand. I need help in creating a UGC Portfolio where I can use my custom domain name. It needs to be minimal in design and not too much colors. 
+One-page UGC portfolio of Clint Mamuri (@clint.ugc), a Manila-based UGC creator making short-form videos for brands.
 
-Needs to be one page portfolio divided with sections like: Intro, Brands I worked with, sample videos, my social media accounts, and a contact section.
+**Live site:** [ugclint.com](https://ugclint.com) · [ugcbyclint.lovable.app](https://ugcbyclint.lovable.app)
 
-I wanted a floating navigation menu as well for these sections.
+## What's on the page
 
-Able to toggle between light and dark mode.
+- **Intro** — who I am and what I create
+- **Brands I've worked with**
+- **Sample videos** — selected UGC work
+- **Socials** — TikTok, Instagram, and Facebook (@clint.ugc)
+- **Contact** — for brand inquiries
 
-Website peg: https://abiemaxey.com/hello
-Design peg: https://github.com/bryllim/bryl-minimal-design
+Floating navigation menu, minimal black-and-white design, and a light/dark mode toggle.
 
-Let me know if this works, and if you can recommend anything else or ask me questions.
+## Tech stack
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://ugcbyclint.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/882809c0-d724-47d1-8988-a94cfadb5d5d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- TanStack Start (React + TypeScript) with Vite
+- Tailwind CSS with shadcn/ui (Radix) components
+- Supabase + Drizzle ORM
+- Built and deployed with [Lovable](https://lovable.dev)
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+Other scripts: `bun run build`, `bun run preview`, `bun run lint`, `bun run test`.
+
+Changes pushed to `main` sync back into the [Lovable editor](https://lovable.dev/projects/882809c0-d724-47d1-8988-a94cfadb5d5d), and edits made there are committed to this repo.
+
+## Contact
+
+- Email: clintmamuri.ugc@gmail.com
+- TikTok / Instagram / Facebook: @clint.ugc
