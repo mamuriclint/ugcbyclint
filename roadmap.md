@@ -10,5 +10,5 @@
 - [x] Replace video captions with consistent original-post links and available view counts
 - [x] Widen desktop page for three videos per row
 - [x] Explain whether the contact form sends email
-- [ ] Add view counts for uploaded videos — awaiting Clint’s counts
+- [x] Add view counts for uploaded videos provided by Clint
 - [ ] Custom domain setup after publishing
