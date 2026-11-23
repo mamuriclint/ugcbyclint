@@ -119,11 +119,11 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
   },
   {
     source: "tiktok",
-    id: "7533275101983231250",
+    id: "7533052619539959047",
     title: "DIY Cat Scratcher",
     brand: "Pet Tips",
     views: 290251,
-    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533275101983231250",
+    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533052619539959047",
   },
 ];
 
@@ -134,9 +134,17 @@ export const socials = [
   { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc", followers: 4700 },
 ];
 
-// Summary stats shown in the intro. Views are summed from the featured videos above.
+// Lifetime views per platform. TikTok is summed from all videos on the account
+// (last counted Nov 2026); Instagram and Facebook are self-reported totals.
+export const platformViews = {
+  tiktok: 955622,
+  instagram: 269000,
+  facebook: 1300000,
+};
+
+// Summary stats shown in the intro.
 export const stats = {
-  totalViews: videos.reduce((sum, v) => sum + (v.views ?? 0), 0),
+  totalViews: platformViews.tiktok + platformViews.instagram + platformViews.facebook,
   totalFollowers: socials.reduce((sum, s) => sum + s.followers, 0),
   brandCount: brands.length,
   videoCount: videos.length,
