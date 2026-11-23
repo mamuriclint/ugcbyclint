@@ -19,6 +19,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Authentic, scroll-stopping short videos for brands." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: profilePhoto.url },
+      { name: "twitter:image", content: profilePhoto.url },
     ],
   }),
   component: Index,

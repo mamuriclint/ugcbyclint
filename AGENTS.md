@@ -35,3 +35,5 @@ use the editor.
 - Store newly downloaded portfolio logos as CDN asset pointers and use their `.url` in portfolio data to keep binary downloads out of the repository.
 - Keep uploaded videos and their poster images as CDN asset pointers, and distinguish uploads from TikTok entries in portfolio data so native players and external embeds can share one video grid.
 - Render video source labels through one shared link component, using optional recorded view counts so unknown metrics are never fabricated.
+- Contact submissions are saved before sending the fixed owner notification through the managed email helper; notification failures must never discard the submission or trigger duplicate form retries.
+- Keep app email templates in the React Email registry and load the sending helper only inside server handlers; managed delivery requires no local email queue or email tables.
