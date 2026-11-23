@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Verify ugclint.com in Google Search Console and submit its live sitemap
+- [x] Verify ugclint.com in Google Search Console and submit its live sitemap
 
 - [x] Fix approved sitemap and social-preview findings; verify the portfolio preview
 
@@ -21,7 +21,7 @@
 - [x] Widen desktop page for three videos per row
 - [x] Explain whether the contact form sends email
 - [x] Add view counts for uploaded videos provided by Clint
-- [ ] Custom domain setup after publishing (ugclint.com connected, DNS verified, certificate pending; site not yet published)
+- [x] Custom domain setup after publishing (ugclint.com serves the published portfolio)
 - [x] Contact form stores messages in the database (contact_submissions)
 - [x] Configure managed email templates and wire contact messages to the portfolio owner's email
 - [ ] Activate live email delivery — notify.ugclint.com DNS verification pending; app must be published
