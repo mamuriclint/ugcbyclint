@@ -17,10 +17,10 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "UGC by Clint" },
-      { name: "description", content: `${profile.name} creates authentic UGC videos for study, skincare, tech, pet and travel brands.` },
-      { property: "og:title", content: "UGC by Clint" },
-      { property: "og:description", content: `${profile.name} creates authentic UGC videos for study, skincare, tech, pet and travel brands.` },
+      { title: "UGC by Clint | UGC Creator in the Philippines" },
+      { name: "description", content: "Clint is a Philippines-based UGC creator making authentic short videos for skincare, tech, pet care, travel, lifestyle and gaming brands." },
+      { property: "og:title", content: "UGC by Clint | UGC Creator in the Philippines" },
+      { property: "og:description", content: "Clint is a Philippines-based UGC creator making authentic short videos for skincare, tech, pet care, travel, lifestyle and gaming brands." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       // This asset pointer is relative. Hosting supplies the absolute social preview.
