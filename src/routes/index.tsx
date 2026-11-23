@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Copy, Play } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
+import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
 import { brands, profile, socials, videos } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -88,27 +89,14 @@ function Index() {
       <section id="videos" className="scroll-mt-16 py-16">
         <Reveal>
           <Label>Sample videos</Label>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="mx-auto grid max-w-xs gap-4 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
             {videos.map((v) => (
-              <figure key={v.title} className="group">
-                <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-tile transition-transform duration-300 group-hover:-translate-y-1">
-                  {v.src ? (
-                    <video src={v.src} poster={v.poster} controls playsInline preload="metadata" className="size-full object-cover" />
-                  ) : (
-                    <div className="flex size-full items-center justify-center">
-                      <span className="flex size-14 items-center justify-center rounded-full bg-background/80 backdrop-blur transition-transform group-hover:scale-110">
-                        <Play className="size-5" />
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <figcaption className="mt-3 flex justify-between text-sm">
-                  <span>{v.title}</span>
-                  <span className="text-muted-foreground">{v.brand}</span>
-                </figcaption>
-              </figure>
+              <TikTokEmbed key={v.id} video={v} />
             ))}
           </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            More on <a href="https://www.tiktok.com/@clint.ugc" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">TikTok @clint.ugc</a>
+          </p>
         </Reveal>
       </section>
 

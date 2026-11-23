@@ -33,11 +33,23 @@ export const brands: { name: string; type: string; logo?: string }[] = [
   { name: "Yope", type: "Social Media", logo: yopeLogo.url },
 ];
 
-// Add `src` (uploaded MP4) and optional `link` (original post) to each video.
-export const videos: { title: string; brand: string; src?: string; poster?: string; link?: string }[] = [
-  { title: "Testimonial", brand: "Astra AI" },
-  { title: "App demo", brand: "Astra AI" },
-  { title: "Study with me", brand: "Astra AI" },
+// Featured TikTok videos. To change the lineup, swap entries here —
+// `id` is the TikTok video ID from the video's URL. Order = display order.
+export type FeaturedVideo = {
+  id: string;
+  title: string;
+  brand: string;
+  shareUrl: string;
+  cover?: string;
+};
+
+export const videos: FeaturedVideo[] = [
+  {
+    id: "7692637748624280853",
+    title: "Huge upgrade for my cat",
+    brand: "Pet Tips",
+    shareUrl: "https://www.tiktok.com/@clint.ugc/video/7692637748624280853",
+  },
 ];
 
 export const socials = [
