@@ -9,6 +9,7 @@ import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
 import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer";
 import { brands, formatViews, profile, socials, stats, videos } from "@/data/portfolio";
 import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
+import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,6 +83,10 @@ function Index() {
               <span className="italic text-muted-foreground">{profile.pitch}</span>
             </h1>
             <p className="rise mt-6 max-w-lg text-muted-foreground [animation-delay:350ms]">{profile.bio}</p>
+            <Badge variant="outline" className="rise mt-4 gap-2 rounded-full px-3 py-1.5 font-normal [animation-delay:400ms]">
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-foreground" />
+              {profile.availability}
+            </Badge>
             <div className="mt-6 flex flex-wrap gap-2">
               {profile.niches.map((n, i) => (
                 <span key={n} className="rise rounded-full border border-border px-4 py-1.5 text-sm" style={{ animationDelay: `${450 + i * 80}ms` }}>
@@ -175,6 +180,7 @@ function Index() {
             </div>
           </div>
           <form onSubmit={send} className="mt-10 grid gap-3 sm:grid-cols-2">
+            <p className="mb-1 text-sm text-muted-foreground sm:col-span-2">{profile.replyTime}</p>
             <input name="name" required placeholder="Your name" className={input} />
             <input name="email" type="email" required placeholder="Your email" className={input} />
             <textarea name="message" required rows={4} placeholder="Tell me about your brand…" className={`${input} sm:col-span-2`} />

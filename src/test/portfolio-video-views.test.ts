@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { formatViews, videos } from "@/data/portfolio";
 
 describe("Uploaded video view counts", () => {
+  it("displays featured videos from highest to lowest views", () => {
+    expect(videos.map((video) => video.views)).toEqual([290251, 179000, 144000, 74845, 26051, 2800]);
+  });
+
   it("records 2.8k views for Tiger Balm Philippines", () => {
     expect(videos.find((video) => video.id === "tiger-balm")?.views).toBe(2800);
   });

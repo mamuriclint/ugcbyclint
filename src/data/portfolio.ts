@@ -5,6 +5,8 @@ export const profile = {
   pitch: "I make content that feels real.",
   bio: "Authentic, scroll-stopping short videos for brands in study, skincare, tech, pets and travel.",
   email: "clintmamuri.ugc@gmail.com",
+  availability: "Available for collaborations",
+  replyTime: "Usually replies within 24 hours",
   niches: ["Study & Productivity", "Skincare", "Tech Finds", "Pet Tips", "Travel"],
 };
 
@@ -40,7 +42,7 @@ import astraPosterOne from "@/assets/videos/astra_ai_video_1.jpg.asset.json";
 import astraVideoTwo from "@/assets/videos/astra_ai_video_2.mp4.asset.json";
 import astraPosterTwo from "@/assets/videos/astra_ai_video_2.jpg.asset.json";
 
-// Order here is the display order for both uploads and TikTok picks.
+// Uploads and TikTok picks are displayed by descending recorded views.
 export type FeaturedVideo = {
   id: string;
   title: string;
@@ -67,7 +69,7 @@ export type UploadedVideo = FeaturedVideo & {
   originalPlatform: "Instagram" | "Facebook";
 };
 
-export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] = [
+const featuredVideos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] = [
   {
     source: "upload",
     id: "tiger-balm",
@@ -126,6 +128,8 @@ export const videos: (UploadedVideo | (FeaturedVideo & { source: "tiktok" }))[] 
     shareUrl: "https://www.tiktok.com/@clint.ugc/video/7533052619539959047",
   },
 ];
+
+export const videos = [...featuredVideos].sort((a, b) => (b.views ?? -1) - (a.views ?? -1));
 
 // Follower counts per platform — update these as they grow.
 export const socials = [

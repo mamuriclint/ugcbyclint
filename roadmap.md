@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Sort featured videos from highest to lowest views
+- [x] Add contact reply-time note and collaboration availability badge
+- [x] Make floating navigation track the current section reliably
+
 - [x] Build one-page UGC portfolio (intro, brands, videos, find-me, floating nav, dark mode)
 - [x] Brand logo grid with real logos + captions
 - [x] TikTok connection linked; Videos section plays featured TikToks via embed

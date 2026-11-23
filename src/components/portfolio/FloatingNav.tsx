@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Briefcase, Mail, Moon, Play, Sun, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { activeSectionAt } from "@/lib/scroll-spy";
 
 const items = [
   { id: "intro", label: "Intro", Icon: User },
@@ -14,15 +16,35 @@ export function FloatingNav() {
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    items.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
+    const sections = items.flatMap(({ id }) => {
+      const element = document.getElementById(id);
+      return element ? [element] : [];
     });
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setActive(activeSectionAt(
+        sections.map((element) => ({ id: element.id, top: element.getBoundingClientRect().top })),
+        window.innerHeight,
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+      ));
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    sections.forEach((element) => observer.observe(element));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    update();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
   }, []);
 
   const toggle = () => {
@@ -33,29 +55,30 @@ export function FloatingNav() {
   };
 
   return (
-    <nav className="rise fixed bottom-6 left-1/2 z-50 -translate-x-1/2 [animation-delay:600ms]">
+    <nav aria-label="Portfolio sections" className="rise fixed bottom-6 left-1/2 z-50 -translate-x-1/2 [animation-delay:600ms]">
       <div className="flex items-center gap-1 rounded-full bg-nav p-1.5 text-nav-foreground shadow-2xl">
         {items.map(({ id, label, Icon }) => (
-          <a
+          <Button asChild variant="ghost"
             key={id}
-            href={`#${id}`}
-            aria-label={label}
-            className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm transition-all duration-300 sm:px-4 ${
-              active === id ? "bg-nav-foreground/15 opacity-100" : "opacity-60 hover:opacity-100"
+            className={`h-auto gap-2 rounded-full px-3 py-2 text-sm font-normal text-nav-foreground transition-all duration-300 hover:bg-nav-foreground/15 hover:text-nav-foreground sm:px-4 ${
+              active === id ? "bg-nav-foreground/15 opacity-100 ring-1 ring-nav-foreground/25" : "opacity-60 hover:opacity-100"
             }`}
           >
+            <a href={`#${id}`} aria-label={label} aria-current={active === id ? "location" : undefined} title={label}>
             <Icon className="size-4 sm:hidden" />
             <span className="hidden sm:inline">{label}</span>
-          </a>
+            </a>
+          </Button>
         ))}
         <span className="mx-1 h-5 w-px bg-nav-foreground/20" />
-        <button
+        <Button variant="ghost" size="icon"
           onClick={toggle}
           aria-label="Toggle dark mode"
-          className="rounded-full p-2 opacity-70 transition-opacity hover:opacity-100"
+          title="Toggle dark mode"
+          className="rounded-full text-nav-foreground opacity-70 transition-opacity hover:bg-nav-foreground/15 hover:text-nav-foreground hover:opacity-100"
         >
           {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </button>
+        </Button>
       </div>
     </nav>
   );
