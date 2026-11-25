@@ -11,7 +11,8 @@ export const profile = {
   replyTime: "Usually replies within 24 hours",
   // Countries visited; `current: true` marks where Clint is now.
   countries: [
-    { name: "Philippines", code: "ph", current: true },
+    { name: "Vietnam", code: "vn", current: true },
+    { name: "Philippines", code: "ph" },
     { name: "Hong Kong", code: "hk" },
     { name: "Macau", code: "mo" },
     { name: "Taiwan", code: "tw" },
