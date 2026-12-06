@@ -241,16 +241,6 @@ function Index() {
             >
               {copied ? <Check className="size-5" strokeWidth={1.75} /> : <Mail className="size-5" strokeWidth={1.75} />}
             </a>
-            <a
-              href={profile.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Book a 15-minute call on Cal.com"
-              title="Book a 15-minute call on Cal.com"
-              className="transition-all hover:-translate-y-0.5 hover:text-foreground"
-            >
-              <CalendarDays className="size-5" strokeWidth={1.75} />
-            </a>
           </div>
           <form onSubmit={send} className="mt-10 grid gap-3 sm:grid-cols-2">
             <p className="mb-1 text-sm text-muted-foreground sm:col-span-2">{profile.replyTime}</p>
