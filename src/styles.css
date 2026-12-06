@@ -122,54 +122,6 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
-  --availability: oklch(0.78 0.19 148);
-  --availability-foreground: oklch(0.23 0.055 150);
-  --background: oklch(0.15 0 0);
-  --foreground: oklch(0.96 0 0);
-  --card: oklch(0.19 0 0);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.19 0 0);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.96 0 0);
-  --primary-foreground: oklch(0.15 0 0);
-  --secondary: oklch(0.23 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.23 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.25 0 0);
-  --accent-foreground: oklch(0.96 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.96 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.55 0 0);
-  --tile: linear-gradient(180deg, oklch(0.3 0 0), oklch(0.22 0 0));
-  --nav: oklch(0.22 0 0 / 64%);
-  --nav-foreground: oklch(0.96 0 0);
-  --glass-bg: oklch(1 0 0 / 6%);
-  --glass-border: oklch(1 0 0 / 14%);
-  --glass-highlight: oklch(1 0 0 / 26%);
-  --glass-sheen: oklch(1 0 0 / 11%);
-  --glass-shadow: oklch(0 0 0 / 32%);
-  --glass-nav-shadow: oklch(0 0 0 / 48%);
-  --section-accent: oklch(0.225 0 0);
-  --section-accent-foreground: oklch(0.96 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 @layer base {
   * {
     border-color: var(--color-border);
@@ -227,13 +179,6 @@
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color .4s ease, color .4s ease;
-}
-
-.dark .section-accent {
-  --card: oklch(0.275 0 0);
-  --primary-foreground: oklch(0.15 0 0);
-  --border: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 18%);
 }
 
 .liquid-glass {
