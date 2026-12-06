@@ -21,6 +21,7 @@ export function CustomPointer() {
       element.style.setProperty("--pointer-y", `${event.clientY}px`);
       element.dataset['visible'] = "true";
       element.dataset['interactive'] = String(Boolean(target.closest("a, button, [role='button']")));
+      element.dataset['inverted'] = String(Boolean(target.closest(".section-accent")));
       document.documentElement.classList.add("custom-pointer-active");
     };
     const press = () => { element.dataset['pressed'] = "true"; };

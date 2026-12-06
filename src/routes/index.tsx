@@ -106,11 +106,11 @@ function Index() {
       setFormError("Something went wrong. Please try again.");
     }
   };
-  const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-ring";
+  const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm text-card-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-ring";
 
   return (
-    <main className="mx-auto max-w-6xl px-6 pb-16">
-      <section id="intro" className="flex min-h-[92vh] flex-col justify-center pt-20">
+    <main className="pb-16">
+      <section id="intro" className="mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-6 pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="rise mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground [animation-delay:100ms]">
@@ -175,7 +175,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="brands" className="scroll-mt-16 py-16">
+      <section id="brands" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-16">
         <Reveal>
           <Label>Brands I've worked with</Label>
           <div className="marquee-mask overflow-hidden">
@@ -195,7 +195,7 @@ function Index() {
         </Reveal>
       </section>
 
-      <section id="videos" className="scroll-mt-16 py-16">
+      <section id="videos" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-16">
         <Reveal>
           <Label>Sample videos</Label>
           <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
@@ -208,8 +208,9 @@ function Index() {
         </Reveal>
       </section>
 
-      <section id="find-me" className="scroll-mt-16 py-16">
-        <Reveal>
+      <section id="find-me" className="section-accent mt-8 scroll-mt-16 py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
           <Label>Where to find me</Label>
           <h2 className="mb-8 font-serif text-4xl sm:text-5xl">Let's make something <span className="italic text-muted-foreground">together.</span></h2>
           <div className="flex items-center gap-6 text-muted-foreground">
@@ -285,10 +286,11 @@ function Index() {
               <p className="text-sm text-destructive sm:col-span-2">{formError}</p>
             )}
           </form>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
-      <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-10 text-xs text-muted-foreground max-sm:justify-center">
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 pt-10 text-xs text-muted-foreground max-sm:justify-center">
         <span className="whitespace-nowrap">© {new Date().getFullYear()} {profile.footerName}</span>
         <VisitorCounts />
       </footer>

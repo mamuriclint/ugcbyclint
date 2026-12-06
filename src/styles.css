@@ -104,6 +104,8 @@
   --tile: linear-gradient(180deg, oklch(0.9 0 0), oklch(0.8 0 0));
   --nav: oklch(0.17 0 0);
   --nav-foreground: oklch(0.985 0 0);
+  --section-accent: oklch(0.215 0 0);
+  --section-accent-foreground: oklch(0.96 0 0);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -139,6 +141,8 @@
   --tile: linear-gradient(180deg, oklch(0.3 0 0), oklch(0.22 0 0));
   --nav: oklch(0.96 0 0);
   --nav-foreground: oklch(0.15 0 0);
+  --section-accent: oklch(0.225 0 0);
+  --section-accent-foreground: oklch(0.96 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -190,6 +194,31 @@
   background-image: var(--tile);
 }
 
+.section-accent {
+  --background: var(--section-accent);
+  --foreground: var(--section-accent-foreground);
+  --card: oklch(0.265 0 0);
+  --card-foreground: var(--section-accent-foreground);
+  --primary: var(--section-accent-foreground);
+  --primary-foreground: oklch(0.17 0 0);
+  --muted: oklch(0.28 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --border: oklch(1 0 0 / 18%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.75 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color .4s ease, color .4s ease;
+}
+
+.dark .section-accent {
+  --card: oklch(0.275 0 0);
+  --primary-foreground: oklch(0.15 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+}
+
 .custom-pointer {
   position: fixed;
   top: 0;
@@ -213,6 +242,9 @@
   width: 28px;
   height: 28px;
   background: transparent;
+}
+.custom-pointer[data-inverted="true"] {
+  --foreground: var(--section-accent-foreground);
 }
 .custom-pointer[data-pressed="true"] > span { width: 8px; height: 8px; }
 @media (hover: hover) and (pointer: fine) {
