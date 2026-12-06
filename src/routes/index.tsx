@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { CalendarDays, Check, Facebook, Instagram, Mail } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { FloatingNav } from "@/components/portfolio/FloatingNav";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { TikTokEmbed } from "@/components/portfolio/TikTokEmbed";
 import { UploadedVideoPlayer } from "@/components/portfolio/UploadedVideoPlayer";
-import { brands, formatViews, profile, socials, stats, videos } from "@/data/portfolio";
+import { brands, formatViews, messengers, profile, socials, stats, videos } from "@/data/portfolio";
 import profilePhoto from "@/assets/clint-profile.jpg.asset.json";
 import { Badge } from "@/components/ui/badge";
 import { CustomPointer } from "@/components/portfolio/InteractionEffects";
@@ -38,6 +38,35 @@ function TikTokIcon({ className }: { className?: string }) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d="M9 12a4 4 0 1 0 4 4V4c.6 2.5 2.4 4.3 5 4.7" />
     </svg>
+  );
+}
+
+const handset =
+  "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z";
+
+function MessengerIcon({ className, children }: { className?: string | undefined; children?: ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="11.5" r="8.5" />
+      <path d="M6 17.5l-1.7 3.7 3.7-1.6" />
+      <g transform="translate(6 5.5) scale(0.5)">
+        <path strokeWidth="3.5" d={handset} />
+      </g>
+      {children}
+    </svg>
+  );
+}
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return <MessengerIcon className={className} />;
+}
+
+function ViberIcon({ className }: { className?: string }) {
+  return (
+    <MessengerIcon className={className}>
+      <path d="M14.4 7.6a4.4 4.4 0 0 1 1.9 1.9" />
+      <path d="M14.4 5a7.4 7.4 0 0 1 3.3 3.3" />
+    </MessengerIcon>
   );
 }
 
@@ -201,6 +230,19 @@ function Index() {
                 ) : (
                   <Facebook className="size-5" strokeWidth={1.75} />
                 )}
+              </a>
+            ))}
+            {messengers.map((m) => (
+              <a
+                key={m.label}
+                href={m.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={m.label}
+                title={m.label}
+                className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+              >
+                {m.label === "WhatsApp" ? <WhatsAppIcon className="size-5" /> : <ViberIcon className="size-5" />}
               </a>
             ))}
             <a

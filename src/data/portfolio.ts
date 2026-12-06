@@ -165,6 +165,12 @@ export const socials = [
   { label: "Facebook", handle: "clint.ugc", href: "https://www.facebook.com/clint.ugc", followers: 4700 },
 ];
 
+// Direct messaging links. No follower counts, so they stay out of `socials`.
+export const messengers = [
+  { label: "WhatsApp", href: "https://wa.me/message/TDBFVB3XCSOAF1" },
+  { label: "Viber", href: "https://viber.me/639177367240" },
+];
+
 // Lifetime views per platform. TikTok is summed from all videos on the account
 // (last counted Nov 2026); Instagram and Facebook are self-reported totals.
 export const platformViews = {
