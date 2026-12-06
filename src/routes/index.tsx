@@ -286,6 +286,18 @@ function Index() {
                 <CalendarDays className="size-4" strokeWidth={1.75} />
                 Book a call
               </a>
+              {messengers.map((m) => (
+                <a
+                  key={m.label}
+                  href={m.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-transform hover:-translate-y-0.5"
+                >
+                  {m.label === "WhatsApp" ? <WhatsAppIcon className="size-4" /> : <ViberIcon className="size-4" />}
+                  {m.label}
+                </a>
+              ))}
             </div>
             {formState === "sent" && (
               <p className="text-sm text-muted-foreground sm:col-span-2">
