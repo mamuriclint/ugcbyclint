@@ -232,19 +232,6 @@ function Index() {
                 )}
               </a>
             ))}
-            {messengers.map((m) => (
-              <a
-                key={m.label}
-                href={m.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={m.label}
-                title={m.label}
-                className="transition-all hover:-translate-y-0.5 hover:text-foreground"
-              >
-                {m.label === "WhatsApp" ? <WhatsAppIcon className="size-5" /> : <ViberIcon className="size-5" />}
-              </a>
-            ))}
             <a
               href={`mailto:${profile.email}`}
               onClick={(e) => { e.preventDefault(); copy(); }}
