@@ -106,7 +106,7 @@ function Index() {
       setFormError("Something went wrong. Please try again.");
     }
   };
-  const input = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm text-card-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-ring";
+  const input = "liquid-glass w-full rounded-xl px-4 py-3 text-sm text-card-foreground placeholder:text-muted-foreground outline-none focus:border-ring";
 
   return (
     <main className="pb-16">
@@ -146,7 +146,7 @@ function Index() {
             </Badge>
             <div className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
               {profile.niches.map((n, i) => (
-                <span key={n} className="rise rounded-full border border-border px-3 py-1.5 text-center text-sm sm:px-4" style={{ animationDelay: `${450 + i * 80}ms` }}>
+                <span key={n} className="rise liquid-glass rounded-full px-3 py-1.5 text-center text-sm sm:px-4" style={{ animationDelay: `${450 + i * 80}ms` }}>
                   {n}
                 </span>
               ))}
@@ -181,7 +181,7 @@ function Index() {
           <div className="marquee-mask overflow-hidden">
             <div className="marquee-track flex w-max gap-3 hover:[animation-play-state:paused]">
               {[...brands, ...brands].map((b, i) => (
-                <div key={`${b.name}-${i}`} aria-hidden={i >= brands.length} className="group flex h-24 w-40 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 text-center">
+                <div key={`${b.name}-${i}`} aria-hidden={i >= brands.length} className="group liquid-glass flex h-24 w-40 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl px-4 text-center">
                   {b.logo ? (
                     <img src={b.logo} alt={`${b.name} logo`} className="max-h-9 w-auto max-w-full object-contain" />
                   ) : (
@@ -259,7 +259,7 @@ function Index() {
                 href={profile.bookingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-transform hover:-translate-y-0.5"
+                className="liquid-glass liquid-glass-interactive inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm hover:-translate-y-0.5"
               >
                 <CalendarDays className="size-4" strokeWidth={1.75} />
                 Book a call
@@ -270,7 +270,7 @@ function Index() {
                   href={m.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm transition-transform hover:-translate-y-0.5"
+                  className="liquid-glass liquid-glass-interactive inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm hover:-translate-y-0.5"
                 >
                   {m.label === "WhatsApp" ? <WhatsAppIcon className="size-4" /> : <ViberIcon className="size-4" />}
                   {m.label}

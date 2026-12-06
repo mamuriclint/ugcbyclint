@@ -57,12 +57,12 @@ export function FloatingNav() {
 
   return (
     <nav aria-label="Portfolio sections" className="rise fixed top-4 left-1/2 z-50 -translate-x-1/2 [animation-delay:600ms]">
-      <div className="flex items-center gap-1 rounded-full bg-nav p-1.5 text-nav-foreground shadow-2xl">
+      <div className="liquid-glass-nav flex items-center gap-1 rounded-full p-1.5 text-nav-foreground">
         {items.map(({ id, label, Icon }) => (
           <Button asChild variant="ghost"
             key={id}
-            className={`h-auto gap-2 rounded-full px-3 py-2 text-sm font-normal text-nav-foreground transition-all duration-300 hover:bg-nav-foreground/15 hover:text-nav-foreground sm:px-4 ${
-              active === id ? "bg-nav-foreground/15 opacity-100 ring-1 ring-nav-foreground/25" : "opacity-60 hover:opacity-100"
+            className={`h-auto gap-2 rounded-full px-3 py-2 text-sm font-normal text-nav-foreground transition-all duration-300 hover:bg-nav-foreground/10 hover:text-nav-foreground sm:px-4 ${
+              active === id ? "bg-nav-foreground/12 opacity-100 shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-nav-foreground/15" : "opacity-65 hover:opacity-100"
             }`}
           >
             <a href={`#${id}`} aria-label={label} aria-current={active === id ? "location" : undefined} title={label}>
