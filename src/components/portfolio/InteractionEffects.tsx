@@ -3,29 +3,98 @@ import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CustomPointer() {
-  const pointer = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const element = pointer.current;
-    if (!element) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const dotEl = dot.current;
+    const ringEl = ring.current;
+    if (!dotEl || !ringEl) return;
+
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let visible = false;
+    let frame = 0;
+
+    const setPos = (el: HTMLDivElement, x: number, y: number) => {
+      el.style.setProperty("--pointer-x", `${x}px`);
+      el.style.setProperty("--pointer-y", `${y}px`);
+    };
+
+    const stop = () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    const step = () => {
+      frame = 0;
+      if (!visible) return;
+      const dx = targetX - ringX;
+      const dy = targetY - ringY;
+      if (Math.hypot(dx, dy) < 0.25) {
+        ringX = targetX;
+        ringY = targetY;
+        setPos(ringEl, ringX, ringY);
+        return;
+      }
+      ringX += dx * 0.18;
+      ringY += dy * 0.18;
+      setPos(ringEl, ringX, ringY);
+      frame = window.requestAnimationFrame(step);
+    };
+
     const hide = () => {
-      element.dataset['visible'] = "false";
+      visible = false;
+      stop();
+      dotEl.dataset['visible'] = "false";
+      ringEl.dataset['visible'] = "false";
       document.documentElement.classList.remove("custom-pointer-active");
     };
+
     const move = (event: PointerEvent) => {
       if (!media.matches || event.pointerType !== "mouse") return hide();
       const target = event.target;
       if (!(target instanceof Element) || target.closest("input, textarea, select, video, iframe, [contenteditable]")) return hide();
-      element.style.setProperty("--pointer-x", `${event.clientX}px`);
-      element.style.setProperty("--pointer-y", `${event.clientY}px`);
-      element.dataset['visible'] = "true";
-      element.dataset['interactive'] = String(Boolean(target.closest("a, button, [role='button']")));
-      element.dataset['inverted'] = String(Boolean(target.closest(".section-accent")));
+
+      targetX = event.clientX;
+      targetY = event.clientY;
+      setPos(dotEl, targetX, targetY);
+
+      if (!visible || reduced.matches) {
+        ringX = targetX;
+        ringY = targetY;
+        setPos(ringEl, ringX, ringY);
+      } else if (!frame) {
+        frame = window.requestAnimationFrame(step);
+      }
+
+      visible = true;
+      const interactive = String(Boolean(target.closest("a, button, [role='button']")));
+      const inverted = String(Boolean(target.closest(".section-accent")));
+      dotEl.dataset['visible'] = "true";
+      dotEl.dataset['interactive'] = interactive;
+      dotEl.dataset['inverted'] = inverted;
+      ringEl.dataset['visible'] = "true";
+      ringEl.dataset['interactive'] = interactive;
+      ringEl.dataset['inverted'] = inverted;
       document.documentElement.classList.add("custom-pointer-active");
     };
-    const press = () => { element.dataset['pressed'] = "true"; };
-    const release = () => { element.dataset['pressed'] = "false"; };
+
+    const press = () => {
+      dotEl.dataset['pressed'] = "true";
+      ringEl.dataset['pressed'] = "true";
+    };
+    const release = () => {
+      dotEl.dataset['pressed'] = "false";
+      ringEl.dataset['pressed'] = "false";
+    };
+
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", press);
     window.addEventListener("pointerup", release);
@@ -45,7 +114,18 @@ export function CustomPointer() {
     };
   }, []);
 
-  return <div ref={pointer} aria-hidden="true" className="custom-pointer"><span /></div>;
+  return (
+    <>
+      <div ref={ring} aria-hidden="true" className="custom-pointer-ring">
+        <svg viewBox="0 0 44 44" width="44" height="44">
+          <circle cx="22" cy="22" r="19" />
+        </svg>
+      </div>
+      <div ref={dot} aria-hidden="true" className="custom-pointer-dot">
+        <span />
+      </div>
+    </>
+  );
 }
 
 export function ClickSoundToggle() {

@@ -53,7 +53,7 @@ export function FloatingNav() {
           <Button asChild variant="ghost"
             key={id}
             className={`h-auto min-h-11 min-w-11 gap-2 rounded-full px-3 py-2 text-sm text-nav-foreground transition-colors duration-200 hover:bg-ring/12 hover:text-nav-foreground sm:px-4 ${
-              active === id ? "bg-ring/20 font-medium shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-ring/45" : "font-normal"
+              active === id ? "bg-accent font-medium text-accent-foreground shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-ring/35 hover:bg-accent/90 hover:text-accent-foreground" : "font-normal"
             }`}
           >
             <a href={`#${id}`} aria-label={label} aria-current={active === id ? "location" : undefined} title={label}>
