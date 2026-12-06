@@ -9,7 +9,7 @@ export function VideoSourceLink({ video, platform }: { video: FeaturedVideo; pla
         target="_blank"
         rel="noreferrer"
         aria-label={`View ${video.title} on ${platform}`}
-        className="inline-flex flex-wrap items-center gap-1 text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground"
+        className="inline-flex flex-wrap items-center gap-1 text-muted-foreground underline decoration-ring/60 underline-offset-2 transition-colors hover:text-foreground hover:decoration-ring"
       >
         View on {platform}
         {video.views !== undefined ? ` · ${formatViews(video.views)} views` : ""}

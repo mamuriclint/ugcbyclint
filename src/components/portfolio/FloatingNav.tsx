@@ -52,8 +52,8 @@ export function FloatingNav() {
         {items.map(({ id, label, Icon }) => (
           <Button asChild variant="ghost"
             key={id}
-            className={`h-auto gap-2 rounded-full px-3 py-2 text-sm font-normal text-nav-foreground transition-all duration-300 hover:bg-nav-foreground/10 hover:text-nav-foreground sm:px-4 ${
-              active === id ? "bg-nav-foreground/12 opacity-100 shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-nav-foreground/15" : "opacity-65 hover:opacity-100"
+            className={`h-auto gap-2 rounded-full px-3 py-2 text-sm font-normal text-nav-foreground transition-all duration-300 hover:bg-ring/14 hover:text-nav-foreground sm:px-4 ${
+              active === id ? "bg-ring/22 opacity-100 shadow-[inset_0_1px_0_var(--glass-highlight)] ring-1 ring-ring/45" : "opacity-70 hover:opacity-100"
             }`}
           >
             <a href={`#${id}`} aria-label={label} aria-current={active === id ? "location" : undefined} title={label}>
@@ -62,7 +62,7 @@ export function FloatingNav() {
             </a>
           </Button>
         ))}
-        <span className="mx-1 h-5 w-px bg-nav-foreground/20" />
+        <span className="mx-1 h-5 w-px bg-ring/30" />
         <ClickSoundToggle />
       </div>
     </nav>

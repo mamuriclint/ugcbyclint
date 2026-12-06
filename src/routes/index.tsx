@@ -212,7 +212,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
           <Label>Where to find me</Label>
-          <h2 className="mb-8 font-serif text-4xl sm:text-5xl">Let's make something <span className="italic text-muted-foreground">together.</span></h2>
+          <h2 className="mb-8 font-serif text-4xl sm:text-5xl">Let's make something <span className="italic text-ring">together.</span></h2>
           <div className="flex items-center gap-6 text-muted-foreground">
             {socials.map((s) => (
               <a
@@ -222,7 +222,7 @@ function Index() {
                 rel="noreferrer"
                 aria-label={`${s.label} ${s.handle}`}
                 title={`${s.label} ${s.handle}`}
-                className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+                className="transition-all hover:-translate-y-0.5 hover:text-ring"
               >
                 {s.label === "TikTok" ? (
                   <TikTokIcon className="size-5" />
@@ -238,7 +238,7 @@ function Index() {
               onClick={(e) => { e.preventDefault(); copy(); }}
               aria-label={copied ? "Email address copied" : `Copy email address ${profile.email}`}
               title={copied ? "Copied!" : profile.email}
-              className="transition-all hover:-translate-y-0.5 hover:text-foreground"
+              className="transition-all hover:-translate-y-0.5 hover:text-ring"
             >
               {copied ? <Check className="size-5" strokeWidth={1.75} /> : <Mail className="size-5" strokeWidth={1.75} />}
             </a>
