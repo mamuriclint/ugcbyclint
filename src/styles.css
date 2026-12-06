@@ -102,14 +102,12 @@
   --input: oklch(0.855 0.023 68.0);
   --ring: oklch(0.611 0.063 45.5);
   --tile: linear-gradient(180deg, oklch(0.925 0.017 73.0), oklch(0.880 0.022 70.0));
-  --nav: oklch(0.968 0.011 76.0 / 76%);
+  --nav: oklch(0.968 0.011 76.0 / 88%);
   --nav-foreground: oklch(0.258 0.018 48.0);
-  --glass-bg: oklch(0.903 0.021 72.1 / 52%);
-  --glass-border: oklch(0.611 0.063 45.5 / 24%);
+  --glass-border: oklch(0.611 0.063 45.5 / 32%);
   --glass-highlight: oklch(0.990 0.006 76.6 / 85%);
   --glass-sheen: oklch(0.990 0.006 76.6 / 52%);
-  --glass-shadow: oklch(0.258 0.018 48.0 / 9%);
-  --glass-nav-shadow: oklch(0.258 0.018 48.0 / 16%);
+  --glass-nav-shadow: oklch(0.258 0.018 48.0 / 20%);
   --glass-nav-edge: oklch(0.258 0.018 48.0 / 7%);
   --section-accent: oklch(0.258 0.018 48.0);
   --section-accent-foreground: oklch(0.960 0.011 76.6);
@@ -173,41 +171,36 @@
   --input: oklch(0.960 0.011 76.6 / 22%);
   --ring: var(--section-accent-ring);
   --destructive: oklch(0.704 0.191 22.216);
-  --glass-bg: oklch(0.960 0.011 76.6 / 7%);
-  --glass-border: oklch(0.745 0.068 48.0 / 26%);
-  --glass-highlight: oklch(0.960 0.011 76.6 / 24%);
-  --glass-sheen: oklch(0.960 0.011 76.6 / 10%);
-  --glass-shadow: oklch(0.14 0.015 45 / 38%);
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color .4s ease, color .4s ease;
 }
 
-.liquid-glass {
-  background: linear-gradient(155deg, var(--glass-sheen), transparent 55%), var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(18px) saturate(170%);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 4px 16px -4px var(--glass-shadow);
-  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .2s ease;
-}
-
-.liquid-glass-interactive:hover {
-  border-color: var(--ring);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 8px 22px -6px var(--glass-shadow);
-}
-
+/* Glass is reserved for the floating functional layer, not content cards. */
 .liquid-glass-nav {
-  background: linear-gradient(180deg, var(--glass-sheen), transparent 60%), var(--nav);
+  background:
+    linear-gradient(180deg, var(--glass-highlight), transparent 42%),
+    linear-gradient(135deg, var(--glass-sheen), transparent 55%),
+    var(--nav);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(160%);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     inset 0 -1px 0 var(--glass-nav-edge),
-    0 10px 30px -8px var(--glass-nav-shadow);
+    0 2px 6px -2px var(--glass-nav-shadow),
+    0 16px 40px -16px var(--glass-nav-shadow);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .liquid-glass-nav { background: var(--popover); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-nav { background: var(--popover); backdrop-filter: none; }
+}
+
+@media (prefers-contrast: more) {
+  .liquid-glass-nav { background: var(--popover); border-color: var(--ring); }
 }
 
 .custom-pointer {

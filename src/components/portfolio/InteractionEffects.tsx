@@ -105,7 +105,7 @@ export function ClickSoundToggle() {
   const label = enabled ? "Turn off click sound" : "Turn on click sound";
   return (
     <Button variant="ghost" size="icon" onClick={toggle} data-sound-toggle aria-label={label} aria-pressed={enabled} title={label}
-      className="rounded-full text-nav-foreground opacity-70 transition-opacity hover:bg-ring/18 hover:text-nav-foreground hover:opacity-100">
+      className="size-11 shrink-0 rounded-full text-nav-foreground transition-colors hover:bg-ring/14 hover:text-nav-foreground">
       {enabled ? <Volume2 /> : <VolumeX />}
     </Button>
   );
