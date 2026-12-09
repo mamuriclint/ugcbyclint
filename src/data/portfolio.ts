@@ -187,10 +187,10 @@ export const platformVideos = {
   facebook: 61,
 };
 
-// Summary stats shown in the intro.
+// Owner-reported summary stats shown in the intro. The UI adds "+" to views and followers.
 export const stats = {
-  totalViews: platformViews.tiktok + platformViews.instagram + platformViews.facebook,
-  totalFollowers: socials.reduce((sum, s) => sum + s.followers, 0),
+  totalViews: 3_200_000,
+  totalFollowers: 8_100,
   brandCount: brands.length,
-  videoCount: platformVideos.tiktok + platformVideos.instagram + platformVideos.facebook,
+  videoCount: 295,
 };
